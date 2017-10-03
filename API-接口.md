@@ -4,12 +4,11 @@ requestUrl = "http://localhost:8080/neubbs/api/login"
 methdo = "GET"
 authentication: null
 
-*********************
 request{
     username: "",  //String
     password: ""   //String
 }
-*********************
+
 response{
     status: true, 
     message: "",  
@@ -32,11 +31,11 @@ requestUrl = "http://localhost:8080/neubbs/api/logout"
 methdo = "GET"
 authentication: @LoginAuthentication
 
-*********************
+
 request{
       //默认注入本地token
 }
-*********************
+
 response{
     status: true, 
     message: "注销成功",  
@@ -51,11 +50,10 @@ requestUrl = "http://localhost:8080/neubbs/api/get/userinfo"
 methdo = "GET"
 authentication: @LoginAuthentication
 
-*********************
 request{
       username: ""
 }
-*********************
+
 response{
     status: true, 
     message: "获取用户信息成功",  
