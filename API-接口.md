@@ -3,8 +3,8 @@
 requestUrl = "http://localhost:8080/neubbs/api/login"
 methdo = "GET"
 authentication: null
-*********************
 
+*********************
 request{
     username: "",  //String
     password: ""   //String
