@@ -8,7 +8,6 @@ request{
     username: "",  //String
     password: ""   //String
 }
-
 response{
     status: true, 
     message: "",  
@@ -35,7 +34,6 @@ authentication: @LoginAuthentication
 request{
       //默认注入本地token
 }
-
 response{
     status: true, 
     message: "注销成功",  
@@ -53,7 +51,6 @@ authentication: @LoginAuthentication
 request{
       username: ""
 }
-
 response{
     status: true, 
     message: "获取用户信息成功",  
