@@ -1,24 +1,3 @@
-### API交互协议
-```
-requestUrl = ""     //请求地址
-method = ""         //请求方式
-***
-//请求字段
-request{
-    //JSON String 
-}
-***
-//响应数据
-response{
-    status: true,    //or false
-    message: "",     //String       
-    model:{
-           //JSON String
-    }
-}
-***
-```
-
 ### 登录接口
 ```
 requestUrl = "http://localhost:8080/neubbs/api/login"
