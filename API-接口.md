@@ -5,12 +5,12 @@ methdo = "GET"
 authentication: null
 ***
 request{
-    username: "",  //String
-    password: ""   //String
+    username: "",  
+    password: ""  
 }
 ***
 response{
-    status: true, 
+    status: true, //or false
     message: "",  
     model:{
         id: "",
@@ -33,7 +33,7 @@ methdo = "GET"
 authentication: @LoginAuthentication
 ***
 request{
-      //默认注入本地token
+      //Default check local token
 }
 ***
 response{
