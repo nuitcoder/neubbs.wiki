@@ -3,14 +3,15 @@
 requestUrl = "http://localhost:8080/neubbs/api/login"
 methdo = "GET"
 authentication: null
-***
+*********************
+
 request{
-    username: "",  
-    password: ""  
+    username: "",  //String
+    password: ""   //String
 }
-***
+*********************
 response{
-    status: true, //or false
+    status: true, 
     message: "",  
     model:{
         id: "",
@@ -23,7 +24,6 @@ response{
         createtime: ""
     }
 }
-***
 ```
 
 ### 注销接口
@@ -31,17 +31,17 @@ response{
 requestUrl = "http://localhost:8080/neubbs/api/logout"
 methdo = "GET"
 authentication: @LoginAuthentication
-***
+
+*********************
 request{
-      //Default check local token
+      //默认注入本地token
 }
-***
+*********************
 response{
     status: true, 
     message: "注销成功",  
     model:null
 }
-***
 ```
 
 
@@ -50,11 +50,12 @@ response{
 requestUrl = "http://localhost:8080/neubbs/api/get/userinfo"
 methdo = "GET"
 authentication: @LoginAuthentication
-***
+
+*********************
 request{
       username: ""
 }
-***
+*********************
 response{
     status: true, 
     message: "获取用户信息成功",  
@@ -68,5 +69,4 @@ response{
         createtime: ""
     }
 }
-***
 ```
