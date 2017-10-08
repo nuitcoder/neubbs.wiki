@@ -1,13 +1,8 @@
 # API目录
 + 用户登录
 + 用户注销
-+ id 获取用户信息
-+ username 获取用户信息
-+ 获取所有管理员用户信息
-+ 获取指定日期注册用户信息 
-+ 获取所有用户 
++ 获取用户信息
 + 注册用户
-+ 删除用户
 + 修改用户密码
 + 修改用户权限
 
@@ -51,7 +46,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/neubbs/api/logout"
 method = "GET"
-authentication: @LoginAuthentication 
+authentication: @LoginAuthentication   //登录验证
 
 request{
       //默认注入本地 token
@@ -64,35 +59,11 @@ response{
 ```
 
 
-### id 获取用户信息
-```
-requestUrl = "http://localhost:8080/neubbs/api/get/userinfo-id"
-method = "GET"
-authentication: @LoginAuthentication @AdminRank //登录验证，管理员权限
-
-request{
-      id: ""
-}
-response{
-    status: true, 
-    message: "",  
-    model:{
-        id: "",
-        username: "",
-        password: "",
-        birthday: "",
-        phone: "",
-        address: "",
-        createtime: ""
-    }
-}
-```
-
 ### username 获取用户信息
 ```
-requestUrl = "http://localhost:8080/neubbs/api/get/userinfo-name"
+requestUrl = "http://localhost:8080/neubbs/api/userinfo"
 method = "GET"
-authentication: @LoginAuthentication @AdminRank
+authentication: @LoginAuthentication @AdminRank  //登录验证 和 管理员权限
 
 request{
       username: ""
@@ -112,65 +83,10 @@ response{
 }
 ```
 
-### 获取所有管理员用户信息
-```
-requestUrl = "http://localhost:8080/neubbs/api/get/userinfo-adminuser"
-method = "GET"
-authentication: @LoginAuthentication @AdminRank
-
-request{
-    
-}
-response{
-    status: true, 
-    message: "",  
-    model:{
-       //用户列表
-    }
-}
-```
-
-
-### 获取指定日期注册用户信息
-```
-requestUrl = "http://localhost:8080/neubbs/api/get/userinfo-adminuser"
-method = "GET"
-authentication: @LoginAuthentication @AdminRank
-
-request{
-    year: "",   //年份
-    month: ""   //月份
-}
-response{
-    status: true, 
-    message: "",  
-    model:{
-       //用户列表
-    }
-}
-```
-
-### 获取所有用户信息
-```
-requestUrl = "http://localhost:8080/neubbs/api/get/userinfo-all"
-method = "GET"
-authentication: @LoginAuthentication @AdminRank
-
-request{
-
-}
-response{
-    status: true, 
-    message: "",  
-    model:{
-       //用户列表
-    }
-}
-```
 
 ### 注册用户
 ```
-requestUrl = "http://localhost:8080/neubbs/api/register"
+requestUrl = "http://localhost:8080/neubbs/api/userinfo/register"
 method = "GET"
 authentication:
 
@@ -194,30 +110,15 @@ response{
 }
 ```
 
-### 删除用户
-```
-requestUrl = "http://localhost:8080/neubbs/api/remove"
-method = "GET"
-authentication: @LoginAuthorization @Admin
-
-request{
-    id: ""
-}
-response{
-    status: true, 
-    message: "",  
-    model:{}
-}
-```
 
 ### 修改用户密码
 ```
-requestUrl = "http://localhost:8080/neubbs/api/update-password"
+requestUrl = "http://localhost:8080/neubbs/api/userinfo/update-password"
 method = "GET"
 authentication: @LoginAuthorization 
 
 request{
-    id: "",
+    username: "",
     password: ""
 }
 response{
@@ -229,12 +130,12 @@ response{
 
 ### 修改用户权限
 ```
-requestUrl = "http://localhost:8080/neubbs/api/update-rank"
+requestUrl = "http://localhost:8080/neubbs/api/userinfo/update-rank"
 method = "GET"
 authentication: @LoginAuthorization @AdminRank
 
 request{
-    id: "",
+    username: "",
     rank: ""
 }
 response{
