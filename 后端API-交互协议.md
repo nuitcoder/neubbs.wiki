@@ -1,10 +1,10 @@
 # API目录
-+ 用户登录
-+ 用户注销
-+ 获取用户信息
-+ 注册用户
-+ 修改用户密码
-+ 修改用户权限
++ 登录
++ 注销
++ 注册
++ 用户信息
++ 修改密码
++ 修改权限
 
 ## 提供管理员帐号用于测试
 1. abonn-12345
@@ -16,7 +16,7 @@
 
 
 
-### 用户登录
+### 登录
 ```
 requestUrl = "http://localhost:8080/neubbs/api/login"
 method = "GET"
@@ -42,7 +42,7 @@ response{
 }
 ```
 
-### 用户注销
+### 注销
 ```
 requestUrl = "http://localhost:8080/neubbs/api/logout"
 method = "GET"
@@ -59,34 +59,9 @@ response{
 ```
 
 
-### username 获取用户信息
+### 注册
 ```
-requestUrl = "http://localhost:8080/neubbs/api/userinfo"
-method = "GET"
-authentication: @LoginAuthentication @AdminRank  //登录验证 和 管理员权限
-
-request{
-      username: ""
-}
-response{
-    status: true, 
-    message: "",  
-    model:{
-        id: "",
-        username: "",
-        password: "",
-        birthday: "",
-        phone: "",
-        address: "",
-        createtime: ""
-    }
-}
-```
-
-
-### 注册用户
-```
-requestUrl = "http://localhost:8080/neubbs/api/userinfo/register"
+requestUrl = "http://localhost:8080/neubbs/api/register"
 method = "GET"
 authentication:
 
@@ -111,9 +86,35 @@ response{
 ```
 
 
-### 修改用户密码
+
+### 用户信息
 ```
-requestUrl = "http://localhost:8080/neubbs/api/userinfo/update-password"
+requestUrl = "http://localhost:8080/neubbs/api/user"
+method = "GET"
+authentication: @LoginAuthentication @AdminRank  //登录验证 和 管理员权限
+
+request{
+      username: ""
+}
+response{
+    status: true, 
+    message: "",  
+    model:{
+        id: "",
+        username: "",
+        password: "",
+        birthday: "",
+        phone: "",
+        address: "",
+        createtime: ""
+    }
+}
+```
+
+
+### 修改密码
+```
+requestUrl = "http://localhost:8080/neubbs/api/user/update-password"
 method = "GET"
 authentication: @LoginAuthorization 
 
@@ -128,9 +129,9 @@ response{
 }
 ```
 
-### 修改用户权限
+### 修改权限
 ```
-requestUrl = "http://localhost:8080/neubbs/api/userinfo/update-rank"
+requestUrl = "http://localhost:8080/neubbs/api/user/update-rank"
 method = "GET"
 authentication: @LoginAuthorization @AdminRank
 
