@@ -5,6 +5,7 @@
 + 用户信息
 + 修改密码
 + 修改权限
++ 邮箱验证码
 
 ## 提供管理员帐号用于测试
 1. abonn-12345
@@ -143,5 +144,23 @@ response{
     status: true, 
     message: "",  
     model:{}
+}
+```
+
+### 邮箱验证码
+```
+requestUrl = "http://localhost:8080/neubbs/api/code"
+method = "GET"
+authentication: 
+
+request{
+    email: ""
+}
+response{
+    status: true, 
+    message: "",  
+    model:{
+        emailcode: ""
+    }
 }
 ```
