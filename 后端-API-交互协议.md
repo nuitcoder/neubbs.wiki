@@ -6,6 +6,9 @@
 + 修改密码
 + 修改权限
 + 邮箱验证码
++ 在线访问人数
++ 登录人数
++ 保存主题
 
 ## 提供管理员帐号用于测试
 1. abonn-12345
@@ -162,5 +165,68 @@ response{
     model:{
         emailcode: ""
     }
+}
+```
+
+### 在线访问人数
+```
+requestUrl = "http://localhost:8080/neubbs/api/count/online/visit-user"
+method = "GET"
+authentication: @LoginAuthorization @AdminRank
+
+request{
+
+}
+response{
+    status: true, 
+    message: "",  
+    model:{
+        onlineVisitUser: ""
+    }
+}
+```
+
+
+### 登录人数
+```
+requestUrl = "http://localhost:8080/neubbs/api/count/online/login-user"
+method = "GET"
+authentication: @LoginAuthorization
+
+request{
+
+}
+response{
+    status: true, 
+    message: "",  
+    model:{
+        onlineLoginUser: ""
+    }
+}
+```
+
+
+### 保存主题
+```
+requestUrl = "http://localhost:8080/neubbs/api/topic"
+method = "GET"
+authentication: @LoginAuthorization
+
+request{
+    userid: ,                //int
+    category: "",
+    title: ""
+}
+response{
+    status: true,
+    message: "保存主题成功！",
+     model:{
+         id: ,                 //int
+         userid: ,             //int
+         category: "",
+         title: "",
+         comment: "",
+         lastreplaytime: ""
+     }
 }
 ```
