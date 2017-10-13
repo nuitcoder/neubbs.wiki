@@ -1,14 +1,18 @@
 # API目录
+## 账户 api
++ 获取用户信息
 + 登录
 + 注销
 + 注册
-+ 用户信息
 + 修改密码
 + 修改权限
-+ 邮箱验证码
+
+## 统计 api
 + 在线访问人数
-+ 登录人数
-+ 保存主题
++ 在线登录人数
+
+## 邮件 api
++ 邮箱验证码
 
 ## 提供管理员帐号用于测试
 1. abonn-12345
@@ -19,11 +23,34 @@
 6. suvan-12345
 
 
+### 获取用户信息
+```
+requestUrl = "http://localhost:8080/neubbs/api/account"
+method = "GET"
+authentication: @LoginAuthentication @AdminRank  //登录验证 和 管理员权限
+
+request{
+      username: ""
+}
+response{
+    status: true, 
+    message: "",  
+    model:{
+        id: ,           //int
+        username: "",
+        password: "",
+        birthday: "",
+        phone: "",
+        address: "",
+        createtime: ""
+    }
+}
+```
 
 ### 登录
 ```
-requestUrl = "http://localhost:8080/neubbs/api/login"
-method = "GET"
+requestUrl = "http://localhost:8080/neubbs/api/account/login"
+method = "POST"
 authentication: 
 
 request{
@@ -34,7 +61,7 @@ response{
     status: true, 
     message: "",  
     model:{
-        id: "",
+        id: ,           //int
         username: "",
         password: "",
         sex: "",
@@ -48,8 +75,8 @@ response{
 
 ### 注销
 ```
-requestUrl = "http://localhost:8080/neubbs/api/logout"
-method = "GET"
+requestUrl = "http://localhost:8080/neubbs/api/account/logout"
+method = "POST"
 authentication: @LoginAuthentication   //登录验证
 
 request{
@@ -65,8 +92,8 @@ response{
 
 ### 注册
 ```
-requestUrl = "http://localhost:8080/neubbs/api/register"
-method = "GET"
+requestUrl = "http://localhost:8080/neubbs/api/account/register"
+method = "POST"
 authentication:
 
 request{
@@ -78,7 +105,7 @@ response{
     status: true, 
     message: "",  
     model:{
-       id: "",
+       id: ,            
        username: "",
        password: "",
        birthday: "",
@@ -91,35 +118,10 @@ response{
 
 
 
-### 用户信息
-```
-requestUrl = "http://localhost:8080/neubbs/api/user"
-method = "GET"
-authentication: @LoginAuthentication @AdminRank  //登录验证 和 管理员权限
-
-request{
-      username: ""
-}
-response{
-    status: true, 
-    message: "",  
-    model:{
-        id: "",
-        username: "",
-        password: "",
-        birthday: "",
-        phone: "",
-        address: "",
-        createtime: ""
-    }
-}
-```
-
-
 ### 修改密码
 ```
-requestUrl = "http://localhost:8080/neubbs/api/user/update-password"
-method = "GET"
+requestUrl = "http://localhost:8080/neubbs/api/account/update-password"
+method = "POST"
 authentication: @LoginAuthorization 
 
 request{
@@ -135,8 +137,8 @@ response{
 
 ### 修改权限
 ```
-requestUrl = "http://localhost:8080/neubbs/api/user/update-rank"
-method = "GET"
+requestUrl = "http://localhost:8080/neubbs/api/account/update-rank"
+method = "POST"
 authentication: @LoginAuthorization @AdminRank
 
 request{
@@ -150,27 +152,9 @@ response{
 }
 ```
 
-### 邮箱验证码
-```
-requestUrl = "http://localhost:8080/neubbs/api/code"
-method = "GET"
-authentication: 
-
-request{
-    email: ""
-}
-response{
-    status: true, 
-    message: "",  
-    model:{
-        emailcode: ""
-    }
-}
-```
-
 ### 在线访问人数
 ```
-requestUrl = "http://localhost:8080/neubbs/api/count/online/visit-user"
+requestUrl = "http://localhost:8080/neubbs/api/count/online-visit-user"
 method = "GET"
 authentication: @LoginAuthorization @AdminRank
 
@@ -187,9 +171,9 @@ response{
 ```
 
 
-### 登录人数
+### 在线登录人数
 ```
-requestUrl = "http://localhost:8080/neubbs/api/count/online/login-user"
+requestUrl = "http://localhost:8080/neubbs/api/count/online-login-user"
 method = "GET"
 authentication: @LoginAuthorization
 
@@ -206,27 +190,21 @@ response{
 ```
 
 
-### 保存主题
+### 邮箱验证码
 ```
-requestUrl = "http://localhost:8080/neubbs/api/topic"
-method = "GET"
-authentication: @LoginAuthorization
+requestUrl = "http://localhost:8080/neubbs/api/email/code"
+method = "POST"
+authentication: 
 
 request{
-    userid: ,                //int
-    category: "",
-    title: ""
+    email: ""
 }
 response{
-    status: true,
-    message: "保存主题成功！",
-     model:{
-         id: ,                 //int
-         userid: ,             //int
-         category: "",
-         title: "",
-         comment: "",
-         lastreplaytime: ""
-     }
+    status: true, 
+    message: "",  
+    model:{
+        emailcode: ""
+    }
 }
 ```
+
