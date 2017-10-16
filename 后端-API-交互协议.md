@@ -15,7 +15,7 @@
 + 发送邮件（账户激活URL）
 
 ## 提供管理员帐号用于测试
-1. abonn-123456
+1. ahonn-123456
 2. AnAndroidXiang-123456
 3. kayye-123456
 4. topLynch-123456
@@ -29,13 +29,13 @@ requestUrl = "http://localhost:8080/api/account"
 method = "GET"
 authentication: @LoginAuthentication @AdminRank  //登录验证 和 管理员权限
 
-request{
-      username: ""
+request-params{
+      username: ""       //请求参数
 }
 response{
-    success: true, 
-    message: "获取用户信息成功！",  
-    model:{
+    success: true,                   //请求结果
+    message: "",                     //提示信息
+    model:{                          //响应数据
             "id": ,        //int
             "name": "",
             "email": "",
@@ -56,9 +56,8 @@ requestUrl = "http://localhost:8080/api/account/login"
 method = "POST"
 authentication: 
 
-request{
-    username: "",  
-    password: ""  
+request-body{
+    " {"username":"","password":""} "   //JSON String
 }
 response{
     success: true, 
@@ -80,7 +79,7 @@ request{
 }
 response{
     success: true, 
-    message: "用户注销成功!",  
+    message: "",  
 }
 ```
 
@@ -91,14 +90,12 @@ requestUrl = "http://localhost:8080/api/account/register"
 method = "POST"
 authentication:
 
-request{
-     username: "",
-     password: "",
-     email: ""
+request-body{
+     " {"username":"","password":"","email":""} "  //JSON String
 }
 response{
     success: true, 
-    message: "注册用户成功！",  
+    message: "",  
     model:{
             "id": ,        //int
             "name": "",
@@ -122,9 +119,8 @@ requestUrl = "http://localhost:8080/api/account/update-password"
 method = "POST"
 authentication: @LoginAuthorization 
 
-request{
-    username: "",
-    password: ""
+request-body{
+   " {"username":"","password":""} "
 }
 response{
     success: true, 
@@ -136,15 +132,15 @@ response{
 ### 激活账户
 ```
 requestUrl = "http://localhost:8080/api/account/activation"
-method = "POST"
+method = "GET"
 authentication: 
 
-request{
+request-params{
     token: ""
 }
 response{
     success: true, 
-    message: " xxx@xxx.com 邮箱，指定账户已经成功激活！",  
+    message: "",  
 }
 ```
 
@@ -195,11 +191,11 @@ requestUrl = "http://localhost:8080/api/email/account-activation"
 method = "POST"
 authentication: 
 
-request{
-    email: ""
+request-body{
+   " {"email":""} "  //JSON String
 }
 response{
     success: true, 
-    message: "已成功发送账户激活链接，到指定用户邮箱，有效期 24小时！"
+    message: ""
 }
 ```
