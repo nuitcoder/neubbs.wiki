@@ -15,27 +15,27 @@
 + 发送邮件（账户激活URL）
 
 ## 提供管理员帐号用于测试
-1. abonn-12345
-2. AnAndroidXiang-12345
-3. kayye-12345
-4. topLynch-12345
-5. Nancyshan-12345
-6. suvan-12345
+1. ahonn-123456
+2. AnAndroidXiang-123456
+3. kayye-123456
+4. topLynch-123456
+5. Nancyshan-123456
+6. suvan-123456
 
 
 ### 获取用户信息
 ```
-requestUrl = "http://localhost:8080/neubbs/api/account"
+requestUrl = "http://localhost:8080/api/account"
 method = "GET"
 authentication: @LoginAuthentication @AdminRank  //登录验证 和 管理员权限
 
-request{
-      username: ""
+request-params{
+      username: ""       //请求参数
 }
 response{
-    status: true, 
-    message: "获取用户信息成功！",  
-    model:{
+    success: true,                   //请求结果
+    message: "",                     //提示信息
+    model:{                          //响应数据
             "id": ,        //int
             "name": "",
             "email": "",
@@ -52,35 +52,25 @@ response{
 
 ### 登录
 ```
-requestUrl = "http://localhost:8080/neubbs/api/account/login"
+requestUrl = "http://localhost:8080/api/account/login"
 method = "POST"
 authentication: 
 
-request{
-    username: "",  
-    password: ""  
+request-body{
+    " {"username":"","password":""} "   //JSON String
 }
 response{
-    status: true, 
+    success: true, 
     message: "用户通过验证，登录成功，将在7天内自动登录!",  
     model:{
-            "id": ,        //int
-            "name": "",
-            "email": "",
-            "sex": "",
-            "birthday": "",
-            "address": "",
-            "description": "",
-            "personalprofile": "",
-            "image": "",
-            "createtime": ""
+            "Authentication": "",    //JWT token
     }
 }
 ```
 
 ### 注销
 ```
-requestUrl = "http://localhost:8080/neubbs/api/account/logout"
+requestUrl = "http://localhost:8080/api/account/logout"
 method = "GET"
 authentication: @LoginAuthentication   //登录验证
 
@@ -88,26 +78,24 @@ request{
       //默认注入本地 token
 }
 response{
-    status: true, 
-    message: "用户注销成功!",  
+    success: true, 
+    message: "",  
 }
 ```
 
 
 ### 注册
 ```
-requestUrl = "http://localhost:8080/neubbs/api/account/register"
+requestUrl = "http://localhost:8080/api/account/register"
 method = "POST"
 authentication:
 
-request{
-     username: "",
-     password: "",
-     email: ""
+request-body{
+     " {"username":"","password":"","email":""} "  //JSON String
 }
 response{
-    status: true, 
-    message: "注册用户成功！",  
+    success: true, 
+    message: "",  
     model:{
             "id": ,        //int
             "name": "",
@@ -127,16 +115,15 @@ response{
 
 ### 修改密码
 ```
-requestUrl = "http://localhost:8080/neubbs/api/account/update-password"
+requestUrl = "http://localhost:8080/api/account/update-password"
 method = "POST"
 authentication: @LoginAuthorization 
 
-request{
-    username: "",
-    password: ""
+request-body{
+   " {"username":"","password":""} "
 }
 response{
-    status: true, 
+    success: true, 
     message: "",  
     model:{}
 }
@@ -144,16 +131,16 @@ response{
 
 ### 激活账户
 ```
-requestUrl = "http://localhost:8080/neubbs/api/account/activation"
-method = "POST"
+requestUrl = "http://localhost:8080/api/account/activation"
+method = "GET"
 authentication: 
 
-request{
+request-params{
     token: ""
 }
 response{
-    status: true, 
-    message: " xxx@xxx.com 邮箱，指定账户已经成功激活！",  
+    success: true, 
+    message: "",  
 }
 ```
 
@@ -161,7 +148,7 @@ response{
 
 ### 在线访问人数
 ```
-requestUrl = "http://localhost:8080/neubbs/api/count/online-visit-user"
+requestUrl = "http://localhost:8080/api/count/online-visit-user"
 method = "GET"
 authentication: @LoginAuthorizatio
 
@@ -169,7 +156,7 @@ request{
 
 }
 response{
-    status: true, 
+    success: true, 
     message: "",  
     model:{
         onlineVisitUser: ""
@@ -180,7 +167,7 @@ response{
 
 ### 在线登录人数
 ```
-requestUrl = "http://localhost:8080/neubbs/api/count/online-login-user"
+requestUrl = "http://localhost:8080/api/count/online-login-user"
 method = "GET"
 authentication: @LoginAuthorization
 
@@ -188,7 +175,7 @@ request{
 
 }
 response{
-    status: true, 
+    success: true, 
     message: "",  
     model:{
         onlineLoginUser: ""
@@ -200,15 +187,15 @@ response{
 
 ### 发送邮件（账户激活URL）
 ```
-requestUrl = "http://localhost:8080/neubbs/api/email/account-activation"
+requestUrl = "http://localhost:8080/api/email/account-activation"
 method = "POST"
 authentication: 
 
-request{
-    email: ""
+request-body{
+   " {"email":""} "  //JSON String
 }
 response{
-    status: true, 
-    message: "已成功发送账户激活链接，到指定用户邮箱，有效期 24小时！"
+    success: true, 
+    message: ""
 }
 ```
