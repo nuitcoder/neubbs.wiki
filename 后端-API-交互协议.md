@@ -1,6 +1,7 @@
 # API目录
 ## 账户 api
 + 获取用户信息
++ 用户存在性
 + 登录
 + 注销
 + 注册
@@ -27,7 +28,7 @@
 ```
 requestUrl = "http://localhost:8080/api/account"
 method = "GET"
-authentication: @LoginAuthentication @AdminRank  //登录验证 和 管理员权限
+authentication: @LoginAuthentication @AdminRank  //需要登录验证 和 管理员权限 才能访问
 
 request-params{
       username: ""       //请求参数
@@ -50,6 +51,21 @@ response{
 }
 ```
 
+### 用户存在性
+```
+requestUrl = "http://localhost:8080/api/account/exist"
+method = "GET"
+authentication: 
+
+request-params{
+    username: "",
+}
+response{
+    success: true,  //不存在返回 false
+    message: "" 
+}
+```
+
 ### 登录
 ```
 requestUrl = "http://localhost:8080/api/account/login"
@@ -61,9 +77,9 @@ request-body{
 }
 response{
     success: true, 
-    message: "用户通过验证，登录成功，将在7天内自动登录!",  
+    message: "",  
     model:{
-            "Authentication": "",    //JWT token
+            "authentication": "",    //JWT token
     }
 }
 ```
