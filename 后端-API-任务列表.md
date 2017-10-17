@@ -1,0 +1,114 @@
+# 后台开发任务列表
+（划线表示已经完成）
+
+
+## 接口开发
+
+### 账户 api
++ ~~获取用户信息~~
++ ~~登录~~
++ ~~注销~~
++ ~~注册~~
++ ~~修改密码~~
++ ~~激活账户~~
+#### 上传用户头像
+    1.输入参数：用户名，图片文件
+    2.规划上传路径，图片（用户id_用户名_image.png），复制到服务器指定目录
+    3.修改数据：forum_user(fu_image),存放名
+    4.输出参数：success，message
+
+#### 添加用户收藏
+    设计中
+#### 取消用户收藏
+    设计中
+
+### 统计 api
++ ~~在线访问人数~~
++ ~~在线登录人数~~
+
+### 邮件 api
++ ~~发送邮件（账户激活URL）~~
+
+
+### 话题 api
+
+
+#### 发布话题【@LoginAuthorization，登录后才能操作】
+    1.输入参数：用户id，分类节点，标题，内容
+    2.插入数据：forum_topic （fu_id,ft_category,ft_title）
+    3.插入数据：forum_topic_content （ft_id,ft_content）
+    4.输出参数：success，message
+
+#### 发布回复【 @LoginAuthorizatio】
+    1.输入参数：用户id，话题id，回复内容
+    2.插入数据: forum_topic_reply （fu_id,ft_id,content）
+    3.修改数据: forum_topic（ft_comment,ft_lastreplytime）,评论数+1 与 最后回复时间
+    4.输出参数：success，message
+
+##### 删除话题【@LoginAuthorization，@AdminRank，管理员才能删除】
+    1.输入参数：话题id
+    2.删除数据: forum_topic ，删除指定 id 的记录
+    3.删除数据: forum_topic_content，删除 ft_id 所对应的（单条）记录
+    4.删除数据: forum_topic_reply, 删除 ft_id 所对应的（所有）记录
+    5.输出参数：success，message
+
+##### 删除回复【@LoginAuthorization】
+    1.输入参数：回复id
+    2.删除数据: forum_topic_reply 删除指定 id 的记录
+    3.修改数据: forum_topic 的 ft_comment ，回复-1
+    4.输出参数：success，message
+
+#### （首页）查询社区精华贴20条
+    1.输入参数：无
+    2.查询数据: forum_topic（fu_id，ft_category,ft_title,ft_lastreyplytime,ft_createtime）
+    3.查询数据: 根据 fu_id 查询 forum_user，获取用户数据
+    4.输出参数: success，message，model
+    
+#### 查询话题
+    1.输出参数：话题id
+    2.查询数据 forum_topic（fu_id，ft_category,ft_title,ft_lastreyplytime,ft_createtime）
+    3.输出参数：success，message，model
+    
+#### 查询话题内容
+    1.输入参数：话题 id
+    2.查询数据：forum_topic_content (ftc_content,ftc_read),话题内容与阅读数
+    3.输出参数：success,message,model
+    
+#### 查询话题回复（话题相关，回复列表）
+    1.输入参数：话题 id
+    2.查询数据：forum_topic_reply（fu_id,ftr_content,ftr_agree,ftr_oppose,ftr_createtime）
+    3.查询数据：根据 fu_id，查询 forum_user，获取用户数据
+    3.输出参数：sucess,message,model(list)
+    
+#### (搜索)查询话题（分类，分页）
+    1.输入参数：话题分类，页数
+    2.查询数据：forum_topic（ft_id,fu_id，ft_category,ft_title,ft_lastreyplytime,ft_createtime）
+    3.查询数据：根据 ft_id，查询 forum_topic_content, 获取话题内容（摘要200字左右）
+    4.输出数据：success,message,model(lsit)
+    
+#### 修改话题内容
+    1.输入参数：话题id，新话题内容
+    2.修改数据：forum_topic_content(ftc_content),更新话题内容
+    3.输出参数：success，message
+
+#### 修改回复内容
+    1.输入参数：回复id，新回复内容
+    2.修改数据：forum_topic_reply(ftr_content),更新回复内容
+    3.输出参数：success，message
+
+#### 修改话题点赞
+    1.输入参数：话题id
+    2.修改数据：forum_topic_content(ftc_agree)，更新话题点赞（+1 or 取消）
+    3.输出参数：success，message
+#### 修改回复点赞
+    1.输入参数：回复id
+    2.修改数据：forum_topic_reply（ftr_agree），更新话题点赞（+1 or 取消）
+    3.输出参数：success，message
+#### 修改回复反对
+    1.输出参数：回复id
+    2.修改数据：forum_topic_reply(ftr_oppose)，更新话题反对（+1 or 取消）
+    3.输出参数：success,message
+
+
+    
+ 
