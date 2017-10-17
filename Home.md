@@ -1,7 +1,6 @@
 # API目录
 ## 账户 api
 + 获取用户信息
-+ 用户存在性
 + 登录
 + 注销
 + 注册
@@ -28,7 +27,8 @@
 ```
 requestUrl = "http://localhost:8080/api/account"
 method = "GET"
-authentication: @LoginAuthentication @AdminRank  //需要登录验证 和 管理员权限 才能访问
+authentication: 
+prompt: 未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
 
 request-params{
       username: ""       //请求参数
@@ -48,21 +48,6 @@ response{
             "image": "",
             "createtime": ""
     }
-}
-```
-
-### 用户存在性
-```
-requestUrl = "http://localhost:8080/api/account/exist"
-method = "GET"
-authentication: 
-
-request-params{
-    username: "",
-}
-response{
-    success: true,  //不存在返回 false
-    message: "" 
 }
 ```
 
