@@ -1,10 +1,12 @@
-# 后台开发任务列表
-（划线表示已经完成）
+# Neubbs 后台开发任务列表
++ version: 1.1
++ release time: 2017-10-1 9:51
++ prompt:（划线表示已经完成） 
 
 ## 一.功能模块需求
 + api 接口开发
-+ 用户收藏话题功能（新建 forum_user_collect(fuc_id,fu_id,ft_id,fuc_createtime),参考sql/initNeubbs.sql）
-+ SQL语句联合查询，SQL语句优化
++ 用户收藏话题功能（新建 forum_user_collect(fuc_id, fu_id, ft_id, fuc_createtime)，参考 sql/initNeubbs.sql）
++ SQL语句联合查询，SQL 语句优化
 + Reids缓存模块（设计与与应用）
 + 搭建 Web 安全框架（建议用 Spring Security 或者 Appache Shiro），初步设计用于防范 CSRF
 + 优化工具类（org.neubbs.util 包下，可代码重构）
@@ -13,7 +15,7 @@
 + 异常类设计
 + 远程部署 Tomcat 服务器（热部署）
 + 项目架构图，数据库 ER 图，测试实例图
-+ 压力测试（数据库 1W 用户查询测试，量级用户并发测试）
++ 压力测试（数据库 1W 用户查询测试，量级用户并发测试），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
 
 ## 二.接口开发
 
