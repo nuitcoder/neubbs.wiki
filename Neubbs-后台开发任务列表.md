@@ -1,20 +1,20 @@
-+ version: 1.1
-+ release time: 2017-10-1 9:51
++ version: 1.2
++ release time: 2017-10-1 10:34
 + prompt:（划线表示已经完成） 
 
 ## 一.功能模块需求
-+ api 接口开发
-+ 用户收藏话题功能（新建 forum_user_collect(fuc_id, fu_id, ft_id, fuc_createtime)，参考 sql/initNeubbs.sql）
-+ SQL语句联合查询，SQL 语句优化
-+ Reids缓存模块（设计与与应用）
++ api 接口开发（2人）
++ 用户收藏话题功能，业务设计 与 CURD（数据表 forum_user_collect(fuc_id, fu_id, ft_id, fuc_createtime)，参考 sql/initNeubbs.sql）
++ 优化工具类（org.neubbs.util 包下，可代码重构，可加入设计模式）
++ mapping.xml 文件优化（根据 Mybatis 语法重构设计）
++ Reids 缓存模块（二八原则，设计需缓存数据，缓存处理业务流程）
 + 搭建 Web 安全框架（建议用 Spring Security 或者 Appache Shiro），初步设计用于防范 CSRF
-+ 优化工具类（org.neubbs.util 包下，可代码重构）
-+ Mybatis 的 mapping.xml 文件优化
++ SQL语句联合查询，SQL 语句优化）
++ 异常类设计（基于 Spring ，实现注解开发与设计）
 + Spring Test 框架 Http 测试
-+ 异常类设计
-+ 远程部署 Tomcat 服务器（热部署）
-+ 项目架构图，数据库 ER 图，测试实例图
-+ 压力测试（数据库 1W 用户查询测试，量级用户并发测试），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
++ 压力测试（数据库量级用户 CURD测试，量级用户并发测试，），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
++ 项目架构图，数据库 ER 图，测试实例图（细分 api 功能），需使用专业工具
++ 远程部署 Tomcat 服务器（热部署 与 热更新），运维线上与开发环境
 
 ## 二.接口开发
 
