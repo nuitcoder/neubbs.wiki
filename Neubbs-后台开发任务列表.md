@@ -1,6 +1,7 @@
 + version: 1.3
 + release time: 2017-10-1 11:12
 + prompt:（划线表示已经完成） 
++ specification：[阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) 和 [阿里巴巴 Java 开发代码规约插件](https://github.com/alibaba/p3c)
 
 ## 一.功能模块需求
 + api 接口开发（需具备 mapper.xml，dao，service，serviceImpl，api，junit test cast 开发模块）
