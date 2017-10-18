@@ -1,8 +1,21 @@
 # 后台开发任务列表
 （划线表示已经完成）
 
+## 一.功能模块需求
++ api 接口开发
++ 用户收藏话题功能（新建 forum_user_collect(fuc_id,fu_id,ft_id,fuc_createtime),参考sql/initNeubbs.sql）
++ SQL语句联合查询，SQL语句优化
++ Reids缓存模块（设计与与应用）
++ 搭建 Web 安全框架（建议用 Spring Security 或者 Appache Shiro），初步设计用于防范 CSRF
++ 优化工具类（org.neubbs.util 包下，可代码重构）
++ Mybatis 的 mapping.xml 文件优化
++ Spring Test 框架 Http 测试
++ 异常类设计
++ 远程部署 Tomcat 服务器（热部署）
++ 项目架构图，数据库 ER 图，测试实例图
++ 压力测试（数据库 1W 用户查询测试，量级用户并发测试）
 
-## 接口开发
+## 二.接口开发
 
 ### 账户 api
 + ~~获取用户信息~~
