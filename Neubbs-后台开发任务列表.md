@@ -7,7 +7,7 @@
 + api 接口开发（需具备 mapper.xml，dao，service，serviceImpl，api，junit test cast 开发模块）
 + 用户收藏话题功能，业务设计 与 CURD（数据表 forum_user_collect(fuc_id, fu_id, ft_id, fuc_createtime)，参考 sql/initNeubbs.sql）
 + 优化工具类（org.neubbs.util 包下，可代码重构，可加入设计模式，参考 jdk 源码，重点java.lang.String , java.util包的 Math 和 Collections）
-+ 异常类设计（基于 Spring ，实现注解开发与设计）
++ 异常类设计（api 检测错误信息，抛出异常，由异常类定义 api返回错误信息 与 Log 日志信息）
 + Spring Test 框架 Http 测试（开发人员编写，初期使用 postman，后期移植到 test case）
 + mapping.xml 文件优化（根据 Mybatis 语法重构设计，加入事务与缓存）
 + 搭建 Web 安全框架（建议用 Spring Security 或者 Appache Shiro），初步设计用于防范 CSRF
