@@ -1,5 +1,5 @@
-+ version: 1.3
-+ release time: 2017-10-1 11:12
++ version: 1.4
++ release time: 2017-10-19 10:41
 + prompt:（划线表示已经完成） 
 + specification：[阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) 和 [阿里巴巴 Java 开发代码规约插件](https://github.com/alibaba/p3c)
 
@@ -7,7 +7,7 @@
 + api 接口开发（需具备 mapper.xml，dao，service，serviceImpl，api，junit test cast 开发模块）
 + 用户收藏话题功能，业务设计 与 CURD（数据表 forum_user_collect(fuc_id, fu_id, ft_id, fuc_createtime)，参考 sql/initNeubbs.sql）
 + 优化工具类（org.neubbs.util 包下，可代码重构，可加入设计模式，参考 jdk 源码，重点java.lang.String , java.util包的 Math 和 Collections）
-+ 异常类设计（api 检测错误信息，抛出异常，由异常类定义 api返回错误信息 与 Log 日志信息）
++ ~~异常类设计（api 检测错误信息，抛出异常，由异常类定义 api返回错误信息 与 Log 日志信息）~~
 + Spring Test 框架 Http 测试（开发人员编写，初期使用 postman，后期移植到 test case）
 + mapping.xml 文件优化（根据 Mybatis 语法重构设计，加入事务与缓存）
 + 搭建 Web 安全框架（建议用 Spring Security 或者 Appache Shiro），初步设计用于防范 CSRF
@@ -17,7 +17,7 @@
 + api 测试（根据项目 wiki 的《后端 API 交互协议》，推荐谷歌插件 postman，考虑不同场景输入与输出，BUG 测试，安全性测试，可要求 api 开发人员修改接口）
 + 压力测试（数据库量级用户 CURD测试，量级用户并发测试，），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
 + 项目架构图，数据库 ER 图，测试实例图（细分 api 功能），需使用专业工具
-+ 远程部署 Tomcat 服务器（热部署 与 热更新），运维线上与开发环境
++ 远程部署 Tomcat 服务器（热部署 与 热更新），运维"线上"与"开发"环境
 
 ## 二.接口开发
 
@@ -28,11 +28,18 @@
 + ~~注册~~
 + ~~修改密码~~
 + ~~激活账户~~
+#### 注册验证码
+    1.输入参数：
+    2.生成注册码图片，发送给前端，服务端保存图片验证码
+    3.注册时进行验证
+    4.输出参数：success，message,model
+
 #### 上传用户头像
     1.输入参数：用户名，图片文件
     2.规划上传路径，图片（用户id_用户名_image.png），复制到服务器指定目录
     3.修改数据：forum_user(fu_image),存放名
     4.输出参数：success，message
+
 
 #### 添加用户收藏
     设计中
