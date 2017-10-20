@@ -1,7 +1,6 @@
 # API目录
 ## 账户 api
 + 获取用户信息
-+ 用户存在性
 + 登录
 + 注销
 + 注册
@@ -15,6 +14,9 @@
 ## 邮件 api
 + 发送邮件（账户激活URL）
 
+## 文件 api
++ 上传用户头像（未进行压缩图片处理）
+
 ## 提供管理员帐号用于测试
 1. ahonn-123456
 2. AnAndroidXiang-123456
@@ -23,12 +25,13 @@
 5. Nancyshan-123456
 6. suvan-123456
 
-
+***********************************************
 ### 获取用户信息
 ```
 requestUrl = "http://localhost:8080/api/account"
 method = "GET"
-authentication: @LoginAuthentication @AdminRank  //需要登录验证 和 管理员权限 才能访问
+authentication: 
+prompt: 未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
 
 request-params{
       username: ""       //请求参数
@@ -51,20 +54,6 @@ response{
 }
 ```
 
-### 用户存在性
-```
-requestUrl = "http://localhost:8080/api/account/exist"
-method = "GET"
-authentication: 
-
-request-params{
-    username: "",
-}
-response{
-    success: true,  //不存在返回 false
-    message: "" 
-}
-```
 
 ### 登录
 ```
@@ -83,6 +72,7 @@ response{
     }
 }
 ```
+
 
 ### 注销
 ```
@@ -126,7 +116,6 @@ response{
     }
 }
 ```
-
 
 
 ### 修改密码
@@ -209,6 +198,28 @@ authentication:
 
 request-body{
    " {"email":""} "  //JSON String
+}
+response{
+    success: true, 
+    message: ""
+}
+```
+
+
+***********************************************
+
+### 上传用户头像（未进行压缩图片处理）
+```
+requestUrl = "http://localhost:8080/api/file/upload-user-image"
+method = "POST"
+enctype= "multipart/form-data"   //html 表单需添加此属性
+authentication: @LoginAuthorization
+
+html-form-input{
+    <form action="api/file/upload-user-image" enctype="multipart/form-data" method="post">
+        <input type="file" name="image">   //此处：name = "image"
+        <input type="submit">
+    </form>
 }
 response{
     success: true, 
