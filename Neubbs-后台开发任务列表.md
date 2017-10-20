@@ -1,11 +1,12 @@
-+ version: 1.4
-+ release time: 2017-10-19 10:41
++ version: 1.5
++ release time: 2017-10-10 12:36
 + prompt:（划线表示已经完成） 
 + specification：[阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) 和 [阿里巴巴 Java 开发代码规约插件](https://github.com/alibaba/p3c)
 
 ## 一.功能模块需求
 + api 接口开发（需具备 mapper.xml，dao，service，serviceImpl，api，junit test cast 开发模块）
 + 用户收藏话题功能，业务设计 与 CURD（数据表 forum_user_collect(fuc_id, fu_id, ft_id, fuc_createtime)，参考 sql/initNeubbs.sql）
++ 图片压缩处理（util 包下编写 ImageCompressionUtils.java 工具类，可对图片大于 1 MB 的图片进行压缩）（利用七牛，搭建免费图片库，云储存图片）
 + 优化工具类（org.neubbs.util 包下，可代码重构，可加入设计模式，参考 jdk 源码，重点java.lang.String , java.util包的 Math 和 Collections）
 + ~~异常类设计（api 检测错误信息，抛出异常，由异常类定义 api返回错误信息 与 Log 日志信息）~~
 + Spring Test 框架 Http 测试（开发人员编写，初期使用 postman，后期移植到 test case）
@@ -15,12 +16,60 @@
 + MySQL 性能优化（设计索引，用户视图，设计部分存储过程，应对复杂 SQL 操作） 
 + Reids 缓存模块（二八原则，设计需缓存数据，缓存处理业务流程）
 + api 测试（根据项目 wiki 的《后端 API 交互协议》，推荐谷歌插件 postman，考虑不同场景输入与输出，BUG 测试，安全性测试，可要求 api 开发人员修改接口）
-+ 压力测试（数据库量级用户 CURD测试，量级用户并发测试，），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
++ 压力测试（数据库量级用户 CURD测试，量级用户并发测试），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
 + 项目架构图，数据库 ER 图，测试实例图（细分 api 功能），需使用专业工具
-+ 远程部署 Tomcat 服务器（热部署 与 热更新），运维"线上"与"开发"环境
++ 远程部署 Tomcat 服务器（热部署 与 热更新），部署远程"线上"环境
+
+
+## 后台代码目录结构
+```
+
+【java源码目录】src/main/java
+└─org
+    └─neusoft
+        └─neubbs
+            ├─constant           [常量包]
+            │  ├─ajax                [ajax常量]
+            │  ├─api                 [api常量]
+            │  ├─log                 [日志常量（存放 log4j 本地 打印 warn 信息）]
+            │  └─secret              [加密常量（加密信息，密钥）]
+            ├─controller         [控制器]
+            │  ├─annotation            [自定义注解]
+            │  ├─api                   [api 控制器（此处主要编写接口，提供给前端）]
+            │  ├─exception             [自定义异常]
+            │  ├─filter                [过滤器]
+            │  ├─handler               [处理器（解析器）]
+            │  ├─interceptor           [拦截器]
+            │  └─listener              [监听器]
+            ├─dao                [DAO接口（根据 mapping.xml，封装 SQL 语句操作）]
+            ├─dto                [数据传输对象]
+            ├─entity             [实体类（对应数据表，领域对象）]
+            ├─service            [业务包（存放业务接口 + 业务实现类）]
+            │  └─impl                  [实现类]
+            └─util               [开发工具包（自主开发工具类，应用用于各个模块）]
+
+**********************************************************
+
+【测试目录（可放置测试脚本，目前只含 java jUnit 测试）】
+src/test         
+└─test
+    └─org
+        └─neusoft
+            └─neubbs
+                ├─api   [api 测试 （模拟 HTTP，未完善）]
+                ├─db    [数据库层测试（主要针对 DAO 和 Service）]
+                ├─log   [日志测试（目前只时简单测试，log4j 打印日志信息）]
+                └─util  [工具类测试（测试开发工具包内工具）]
+
+```
+
+
+## 开发建议
+1. 函数名能见名知意（不怕长），函数注释规范，完整说明（功能，参数语义，返回值语义）
+2. 类中不要包含 main() 函数，请在 test 目录下，编写 TestCase，并注释说明测试目的
+3. IDEA 中，按住 Ctrl + (鼠标左键点击类 or 方法)，可直接跳到引用类中
 
 ## 二.接口开发
-
 ### 账户 api
 + ~~获取用户信息~~
 + ~~登录~~
@@ -33,16 +82,10 @@
     2.生成注册码图片，发送给前端，服务端保存图片验证码
     3.注册时进行验证
     4.输出参数：success，message,model
-
-#### 上传用户头像
-    1.输入参数：用户名，图片文件
-    2.规划上传路径，图片（用户id_用户名_image.png），复制到服务器指定目录
-    3.修改数据：forum_user(fu_image),存放名
-    4.输出参数：success，message
-
-
+    
 #### 添加用户收藏
     设计中
+    
 #### 取消用户收藏
     设计中
 
@@ -53,6 +96,8 @@
 ### 邮件 api
 + ~~发送邮件（账户激活URL）~~
 
+### 文件 api
++ ~~上传用户头像~~（未进行压缩图片处理）
 
 ### 话题 api
 
