@@ -6,17 +6,17 @@
 ## 一.功能模块需求
 + api 接口开发（需具备 mapper.xml，dao，service，serviceImpl，api，junit test cast 开发模块）
 + 用户收藏话题功能，业务设计 与 CURD（数据表 forum_user_collect(fuc_id, fu_id, ft_id, fuc_createtime)，参考 sql/initNeubbs.sql）
-+ 图片压缩处理（util 包下编写 ImageCompressionUtils.java 工具类，可对图片大于 1 MB 的图片进行压缩）（利用七牛，搭建免费图片库，云储存图片）
++ 【kayye】图片压缩处理（util 包下编写 ImageCompressionUtils.java 工具类，可对图片大于 1 MB 的图片进行压缩）（利用七牛，搭建免费图片库，云储存图片）
 + 优化工具类（org.neubbs.util 包下，可代码重构，可加入设计模式，参考 jdk 源码，重点java.lang.String , java.util包的 Math 和 Collections）
 + ~~异常类设计（api 检测错误信息，抛出异常，由异常类定义 api返回错误信息 与 Log 日志信息）~~
 + Spring Test 框架 Http 测试（开发人员编写，初期使用 postman，后期移植到 test case）
 + mapping.xml 文件优化（根据 Mybatis 语法重构设计，加入事务与缓存）
 + 搭建 Web 安全框架（建议用 Spring Security 或者 Appache Shiro），初步设计用于防范 CSRF
-+ SQL语句联合查询，SQL 语句优化
++ 【AnAndroidXiang】SQL语句联合查询，SQL 语句优化
 + MySQL 性能优化（设计索引，用户视图，设计部分存储过程，应对复杂 SQL 操作） 
 + Reids 缓存模块（二八原则，设计需缓存数据，缓存处理业务流程）
-+ api 测试（根据项目 wiki 的《后端 API 交互协议》，推荐谷歌插件 postman，考虑不同场景输入与输出，BUG 测试，安全性测试，可要求 api 开发人员修改接口）
-+ 压力测试（数据库量级用户 CURD测试，量级用户并发测试），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
++ 【topLynch】api 测试（根据项目 wiki 的《后端 API 交互协议》，推荐谷歌插件 postman，考虑不同场景输入与输出，BUG 测试，安全性测试，可要求 api 开发人员修改接口）
++ 【Nancyshan】压力测试（数据库量级用户 CURD测试，量级用户并发测试），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
 + 项目架构图，数据库 ER 图，测试实例图（细分 api 功能），需使用专业工具
 + 远程部署 Tomcat 服务器（热部署 与 热更新），部署远程"线上"环境
 
