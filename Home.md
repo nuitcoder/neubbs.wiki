@@ -1,202 +1,44 @@
-# API目录
-## 账户 api
-+ 获取用户信息
-+ 登录
-+ 注销
-+ 注册
-+ 修改密码
-+ 激活账户
-
-## 统计 api
-+ 在线访问人数
-+ 在线登录人数
-
-## 邮件 api
-+ 发送邮件（账户激活URL）
-
-## 提供管理员帐号用于测试
-1. ahonn-123456
-2. AnAndroidXiang-123456
-3. kayye-123456
-4. topLynch-123456
-5. Nancyshan-123456
-6. suvan-123456
-
-
-### 获取用户信息
+### 目录结构
 ```
-requestUrl = "http://localhost:8080/api/account"
-method = "GET"
-authentication: 
-prompt: 未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
-
-request-params{
-      username: ""       //请求参数
-}
-response{
-    success: true,                   //请求结果
-    message: "",                     //提示信息
-    model:{                          //响应数据
-            "id": ,        //int
-            "name": "",
-            "email": "",
-            "sex": "",
-            "birthday": "",
-            "address": "",
-            "description": "",
-            "personalprofile": "",
-            "image": "",
-            "createtime": ""
-    }
-}
-```
-
-### 登录
-```
-requestUrl = "http://localhost:8080/api/account/login"
-method = "POST"
-authentication: 
-
-request-body{
-    " {"username":"","password":""} "   //JSON String
-}
-response{
-    success: true, 
-    message: "",  
-    model:{
-            "authentication": "",    //JWT token
-    }
-}
-```
-
-### 注销
-```
-requestUrl = "http://localhost:8080/api/account/logout"
-method = "GET"
-authentication: @LoginAuthentication   //登录验证
-
-request{
-      //默认注入本地 token
-}
-response{
-    success: true, 
-    message: "",  
-}
-```
-
-
-### 注册
-```
-requestUrl = "http://localhost:8080/api/account/register"
-method = "POST"
-authentication:
-
-request-body{
-     " {"username":"","password":"","email":""} "  //JSON String
-}
-response{
-    success: true, 
-    message: "",  
-    model:{
-            "id": ,        //int
-            "name": "",
-            "email": "",
-            "sex": "",
-            "birthday": "",
-            "address": "",
-            "description": "",
-            "personalprofile": "",
-            "image": "",
-            "createtime": ""
-    }
-}
-```
-
-
-
-### 修改密码
-```
-requestUrl = "http://localhost:8080/api/account/update-password"
-method = "POST"
-authentication: @LoginAuthorization 
-
-request-body{
-   " {"username":"","password":""} "
-}
-response{
-    success: true, 
-    message: "",  
-    model:{}
-}
-```
-
-### 激活账户
-```
-requestUrl = "http://localhost:8080/api/account/activation"
-method = "GET"
-authentication: 
-
-request-params{
-    token: ""
-}
-response{
-    success: true, 
-    message: "",  
-}
-```
-
-***********************************************
-
-### 在线访问人数
-```
-requestUrl = "http://localhost:8080/api/count/online-visit-user"
-method = "GET"
-authentication: @LoginAuthorizatio
-
-request{
-
-}
-response{
-    success: true, 
-    message: "",  
-    model:{
-        onlineVisitUser: ""
-    }
-}
-```
-
-
-### 在线登录人数
-```
-requestUrl = "http://localhost:8080/api/count/online-login-user"
-method = "GET"
-authentication: @LoginAuthorization
-
-request{
-
-}
-response{
-    success: true, 
-    message: "",  
-    model:{
-        onlineLoginUser: ""
-    }
-}
-```
-
-***********************************************
-
-### 发送邮件（账户激活URL）
-```
-requestUrl = "http://localhost:8080/api/email/account-activation"
-method = "POST"
-authentication: 
-
-request-body{
-   " {"email":""} "  //JSON String
-}
-response{
-    success: true, 
-    message: ""
-}
+neubbs
+├──README.md
+├──pom.xml                                                                                                 
+├──src                                                                                         
+│  ├─main                                                                                            
+│  │  ├─java                                                                                         
+│  │  │  └─org                                                                                       
+│  │  │      └─neusoft                                                                               
+│  │  │          └─neubbs                                                                            
+│  │  │              ├─constant                                                                                                            
+│  │  │              ├─controller            
+│  │  │              │  ├─annotation         
+│  │  │              │  ├─api                
+│  │  │              │  ├─filter             
+│  │  │              │  └─interceptor                                                                                                                
+│  │  │              ├─dao                                                                           
+│  │  │              ├─dto                                                                           
+│  │  │              ├─entity                                                                        
+│  │  │              ├─service                                                                       
+│  │  │              │  └─impl                                                                       
+│  │  │              └─util                                                                          
+│  │  ├─resources
+│  │  │  └─mapping
+│  │  │  │  jdbc.properties
+│  │  │  │  log4j.properties
+│  │  │  │  redis.properties
+│  │  │  │  spring-context.xml
+│  │  │  │  spring-mvc.xml
+│  │  │  │  spring-mybatis-context.xml
+│  │  │  └─spring-redis-context.xml                                                             
+│  │  ├─sql                                                                                          
+│  │  └─webapp                                                                                       
+│  │      ├─app                                                                                      
+│  │      │  ├─components                                                                            
+│  │      │  ├─layouts                                                                               
+│  │      │  └─reducers                                                                              
+│  │      ├─resources                                                                                
+│  │      │  └─css                                                                                   
+│  │      └─WEB-INF                                                                                  
+│  │          └─jsp                                                                                  
+│  └─test          
 ```
