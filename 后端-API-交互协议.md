@@ -6,6 +6,8 @@
 + 注册
 + 修改密码
 + 激活账户
++ 图片验证码
++ 检查验证码
 
 ## 统计 api
 + 在线访问人数
@@ -66,7 +68,7 @@ request-body{
 }
 response{
     success: true, 
-    message: "",  
+    message: ""  
     model:{
             "authentication": "",    //JWT token
     }
@@ -85,7 +87,7 @@ request{
 }
 response{
     success: true, 
-    message: "",  
+    message: ""
 }
 ```
 
@@ -145,7 +147,36 @@ request-params{
 }
 response{
     success: true, 
-    message: "",  
+    message: ""
+}
+```
+
+### 图片验证码
+```
+requestUrl = "http://localhost:8080/api/account/captcha"
+method = "GET"
+authentication: 
+
+request-params{
+
+}
+response-image{
+   captcha.jpg   //页面会直接显示图片验证码
+}
+```
+
+### 图片验证码
+```
+requestUrl = "http://localhost:8080/api/account/check-captcha"
+method = "GET"
+authentication: 
+
+request-params{
+    captcha:""    //输入验证码
+}
+response-image{
+    success: true,
+    message: ""
 }
 ```
 
