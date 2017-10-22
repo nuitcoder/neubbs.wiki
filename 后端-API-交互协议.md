@@ -19,6 +19,10 @@
 ## 文件 api
 + 上传用户头像（未进行压缩图片处理）
 
+## 话题 api
++ 发表话题
++ 发表回复
+
 ## 提供管理员帐号用于测试
 1. ahonn-123456
 2. AnAndroidXiang-123456
@@ -251,6 +255,47 @@ html-form-input{
         <input type="file" name="image">   //此处：name = "image"
         <input type="submit">
     </form>
+}
+response{
+    success: true, 
+    message: ""
+}
+```
+
+***********************************************
+
+### 发表主题
+```
+requestUrl = "http://localhost:8080/api/topic/save"
+method = "POST"
+authentication: @LoginAuthorization
+
+request-body{
+   "{
+      "userid": ,           //用户id，int，例："id": 1  ，不需要 "" 
+      "category":"",        // 1<= length <= 20
+      "title":"",           // 1<= length <= 50
+      "content":""          // 1<= length <= 10000
+   }"
+}
+response{
+    success: true, 
+    message: ""
+}
+```
+
+### 发表回复
+```
+requestUrl = "http://localhost:8080/api/topic/save-reply"
+method = "POST"
+authentication: @LoginAuthorization
+
+request-body{
+   "{
+      "userid": ,            //用户id，int
+      "topicid":  ,          //话题id，int
+      "content":""           // 1<= length <= 10000
+   }"
 }
 response{
     success: true, 
