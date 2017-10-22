@@ -98,19 +98,9 @@ src/test
 + ~~上传用户头像~~（未进行压缩图片处理）
 
 ### 话题 api
++ ~~发布话题~~
++ ~~发布回复~~
 
-
-#### 发布话题【@LoginAuthorization，登录后才能操作】
-    1.输入参数：用户id，分类节点，标题，内容
-    2.插入数据：forum_topic （fu_id,ft_category,ft_title）
-    3.插入数据：forum_topic_content （ft_id,ft_content）
-    4.输出参数：success，message
-
-#### 发布回复【 @LoginAuthorizatio】
-    1.输入参数：用户id，话题id，回复内容
-    2.插入数据: forum_topic_reply （fu_id,ft_id,content）
-    3.修改数据: forum_topic（ft_comment,ft_lastreplyuserid,ft_lastreplytime）,评论数+1，最后回复人id 和 最后回复时间
-    4.输出参数：success，message
 
 ##### 删除话题【@LoginAuthorization，@AdminRank，管理员才能删除】
     1.输入参数：话题id
