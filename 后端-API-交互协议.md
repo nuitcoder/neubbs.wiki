@@ -22,6 +22,8 @@
 ## 话题 api
 + 发表话题
 + 发表回复
++ 删除话题
++ 删除回复
 
 ## 提供管理员帐号用于测试
 1. ahonn-123456
@@ -247,12 +249,12 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/file/upload-user-image"
 method = "POST"
-enctype= "multipart/form-data"   //html 表单需添加此属性
+enctype= "multipart/form-data"   // html 表单需添加此属性
 authentication: @LoginAuthorization
 
 html-form-input{
     <form action="api/file/upload-user-image" enctype="multipart/form-data" method="post">
-        <input type="file" name="image">   //此处：name = "image"
+        <input type="file" name="image">   // 此处：name = "image"
         <input type="submit">
     </form>
 }
@@ -272,7 +274,7 @@ authentication: @LoginAuthorization
 
 request-body{
    "{
-      "userid": ,           //用户id，int，例："id": 1  ，不需要 "" 
+      "userid": ,           // 用户id，int，例："id": 1  ，不需要 "" 
       "category":"",        // 1<= length <= 20
       "title":"",           // 1<= length <= 50
       "content":""          // 1<= length <= 10000
@@ -292,9 +294,43 @@ authentication: @LoginAuthorization
 
 request-body{
    "{
-      "userid": ,            //用户id，int
-      "topicid":  ,          //话题id，int
+      "userid": ,            // 用户id，int
+      "topicid":  ,          // 话题id，int
       "content":""           // 1<= length <= 10000
+   }"
+}
+response{
+    success: true, 
+    message: ""
+}
+```
+
+### 删除主题
+```
+requestUrl = "http://localhost:8080/api/topic/remove"
+method = "POST"
+authentication: @LoginAuthorization @AdminRank
+
+request-body{
+   "{
+      "topicid": ,           // 主题id，int
+   }"
+}
+response{
+    success: true, 
+    message: ""
+}
+```
+
+### 删除回复
+```
+requestUrl = "http://localhost:8080/api/topic/remove-reply"
+method = "POST"
+authentication: @LoginAuthorization
+
+request-body{
+   "{
+      "replyid":  ,          // 回复id，int
    }"
 }
 response{
