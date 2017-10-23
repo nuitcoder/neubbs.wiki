@@ -1,5 +1,5 @@
-+ version: 1.6
-+ release time: 2017-10-22 09:41
++ version: 1.7
++ release time: 2017-10-23 20:27
 + prompt:（划线表示已经完成） 
 + specification：[阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) 和 [阿里巴巴 Java 开发代码规约插件](https://github.com/alibaba/p3c)
 
@@ -77,16 +77,14 @@ src/test
 + ~~注销~~
 + ~~注册~~
 + ~~修改密码~~
-+ ~~激活账户~~
++ ~~发送账户激活邮件~~
++ ~~激活账户（ token 验证）~~
 + ~~图片验证码~~
-+ ~~检查验证码~~
++ ~~检查验证码（session 判断）~~
 
 ### 统计 api
-+ ~~在线访问人数~~
-+ ~~在线登录人数~~
-
-### 邮件 api
-+ ~~发送邮件（账户激活URL）~~
++ ~~访问人数~~
++ ~~登录人数~~
 
 ### 文件 api
 + ~~上传用户头像~~（未进行压缩图片处理）
