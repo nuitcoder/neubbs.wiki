@@ -5,16 +5,14 @@
 + 注销
 + 注册
 + 修改密码
-+ 激活账户
++ 发送账户激活邮件
++ 激活账户（ token 验证）
 + 图片验证码
-+ 检查验证码
++ 检查验证码（session 判断）
 
 ## 统计 api
-+ 在线访问人数
-+ 在线登录人数
-
-## 邮件 api
-+ 发送邮件（账户激活URL）
++ 访问人数
++ 登录人数
 
 ## 文件 api
 + 上传用户头像（未进行压缩图片处理）
@@ -42,12 +40,13 @@ authentication:
 prompt: 未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
 
 request-params{
-      username: ""       //请求参数
+      username: "",         //两个参数选1个即可（都输入的话，username 优先）
+      email: ""             
 }
 response{
-    success: true,                   //请求结果
-    message: "",                     //提示信息
-    model:{                          //响应数据
+    success: true,                  
+    message: "",                   
+    model:{                        
             "id": ,        //int
             "name": "",
             "email": "",
@@ -130,7 +129,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/account/update-password"
 method = "POST"
-authentication: @LoginAuthorization 
+authentication: @LoginAuthorization，@AccountActivation //登录验证 + 用户激活
 
 request-body{
    " {"username":"","password":""} "
@@ -142,9 +141,25 @@ response{
 }
 ```
 
-### 激活账户
+### 发送账户激活邮件
+```     
+requestUrl = "http://localhost:8080/api/account/activate"
+method = "POST"
+authentication: 
+
+request-body{
+   " {"email":""} "  //JSON String
+}
+response{
+    success: true, 
+    message: ""
+}
 ```
-requestUrl = "http://localhost:8080/api/account/activation"
+
+
+### 激活账户（ token 验证）
+```
+requestUrl = "http://localhost:8080/api/account/validate"
 method = "GET"
 authentication: 
 
@@ -171,7 +186,7 @@ response-image{
 }
 ```
 
-### 图片验证码
+### 检查验证码（session 判断）
 ```
 requestUrl = "http://localhost:8080/api/account/check-captcha"
 method = "GET"
@@ -190,7 +205,7 @@ response-image{
 
 ### 在线访问人数
 ```
-requestUrl = "http://localhost:8080/api/count/online-visit-user"
+requestUrl = "http://localhost:8080/api/count/visit"
 method = "GET"
 authentication: @LoginAuthorizatio
 
@@ -209,7 +224,7 @@ response{
 
 ### 在线登录人数
 ```
-requestUrl = "http://localhost:8080/api/count/online-login-user"
+requestUrl = "http://localhost:8080/api/count/login"
 method = "GET"
 authentication: @LoginAuthorization
 
@@ -227,30 +242,12 @@ response{
 
 ***********************************************
 
-### 发送邮件（账户激活URL）
-```
-requestUrl = "http://localhost:8080/api/email/account-activation"
-method = "POST"
-authentication: 
-
-request-body{
-   " {"email":""} "  //JSON String
-}
-response{
-    success: true, 
-    message: ""
-}
-```
-
-
-***********************************************
-
 ### 上传用户头像（未进行压缩图片处理）
 ```
-requestUrl = "http://localhost:8080/api/file/upload-user-image"
+requestUrl = "http://localhost:8080/api/file/image"
 method = "POST"
 enctype= "multipart/form-data"   // html 表单需添加此属性
-authentication: @LoginAuthorization
+authentication: @LoginAuthorization @AccountActivation
 
 html-form-input{
     <form action="api/file/upload-user-image" enctype="multipart/form-data" method="post">
@@ -270,7 +267,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/topic/save"
 method = "POST"
-authentication: @LoginAuthorization
+authentication: @LoginAuthorization，@AccountActivation
 
 request-body{
    "{
@@ -290,7 +287,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/topic/save-reply"
 method = "POST"
-authentication: @LoginAuthorization
+authentication: @LoginAuthorization，@AccountActivation
 
 request-body{
    "{
@@ -309,7 +306,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/topic/remove"
 method = "POST"
-authentication: @LoginAuthorization @AdminRank
+authentication: @LoginAuthorization，@AccountActivation， @AdminRank
 
 request-body{
    "{
@@ -326,7 +323,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/topic/remove-reply"
 method = "POST"
-authentication: @LoginAuthorization
+authentication: @LoginAuthorization，@AccountActivation
 
 request-body{
    "{
