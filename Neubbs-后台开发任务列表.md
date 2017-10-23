@@ -80,12 +80,6 @@ src/test
 + ~~激活账户~~
 + ~~图片验证码~~
 + ~~检查验证码~~
-    
-#### 添加用户收藏
-    设计中
-    
-#### 取消用户收藏
-    设计中
 
 ### 统计 api
 + ~~在线访问人数~~
@@ -97,24 +91,45 @@ src/test
 ### 文件 api
 + ~~上传用户头像~~（未进行压缩图片处理）
 
+#### 收藏 api
+    设计中
+
 ### 话题 api
 + ~~发布话题~~
 + ~~发布回复~~
-
-
-##### 删除话题【@LoginAuthorization，@AdminRank，管理员才能删除】
-    1.输入参数：话题id
-    2.删除数据: forum_topic ，删除指定 ft_id 的记录
-    3.删除数据: forum_topic_content，删除 ft_id 所对应的（单条）记录
-    4.删除数据: forum_topic_reply, 删除 ft_id 所对应的（所有）记录
-    5.输出参数：success，message
-
-##### 删除回复【@LoginAuthorization】
-    1.输入参数：回复id
-    2.删除数据: forum_topic_reply 删除指定 ftr_id 的记录
-    3.修改数据: forum_topic 的 ft_comment ，回复 -1
-    4.输出参数：success，message
++ ~~删除话题~~
++ ~~删除回复~~
     
+#### 修改话题内容【@LoginAuthorization】
+    1.输入参数：话题id，新话题内容
+    2.修改数据：forum_topic_content(ftc_content),更新话题内容
+    3.输出参数：success，message
+
+#### 修改回复内容【@LoginAuthorization】
+    1.输入参数：回复id，新回复内容
+    2.修改数据：forum_topic_reply(ftr_content),更新回复内容
+    3.输出参数：success，message
+    
+#### 修改话题点赞【@LoginAuthorization】
+    1.输入参数：话题id
+    2.修改数据：forum_topic_content(ftc_agree)，更新话题点赞（+1 or -1），显示更新后数量，需记录用户点赞状态（无法重复点赞，下次点击表示取消）
+    3.输出参数：success，message，model
+
+#### 修改话题阅读数【@LoginAuthorization】
+    1.输入参数：话题id
+    2.修改数据：forum_topic_content(ftc_read)，更新话题阅读数（+1），显示更新后数量，需记录用户已阅读状态（无重复阅读）
+    3.输出参数：success，message,model
+    
+#### 修改回复点赞【@LoginAuthorization】
+    1.输入参数：回复id
+    2.修改数据：forum_topic_reply（ftr_agree），更新话题点赞（+1 or -1），显示更新后数量,需要记录用户点赞状态
+    3.输出参数：success，message,model
+    
+#### 修改回复反对【@LoginAuthorization】
+    1.输出参数：回复id
+    2.修改数据：forum_topic_reply(ftr_oppose)，更新话题反对（+1 or -1），显示更新后数量，需记录用户反对状态
+    3.输出参数：success,message,model    
+
 #### 查询话题
     1.输出参数：话题id
     2.查询数据 forum_topic（fu_id，ft_category,ft_title,ft_lastreyplytime,ft_createtime）
@@ -157,35 +172,6 @@ src/test
     3.查询数据：根据 ft_id，查询 forum_topic_content, 获取话题内容（摘要200字左右）
     4.输出数据：success,message,model(lsit)
     
-#### 修改话题内容【@LoginAuthorization】
-    1.输入参数：话题id，新话题内容
-    2.修改数据：forum_topic_content(ftc_content),更新话题内容
-    3.输出参数：success，message
-
-#### 修改回复内容【@LoginAuthorization】
-    1.输入参数：回复id，新回复内容
-    2.修改数据：forum_topic_reply(ftr_content),更新回复内容
-    3.输出参数：success，message
-
-#### 修改话题点赞【@LoginAuthorization】
-    1.输入参数：话题id
-    2.修改数据：forum_topic_content(ftc_agree)，更新话题点赞（+1 or -1），显示更新后数量，需记录用户点赞状态（无法重复点赞，下次点击表示取消）
-    3.输出参数：success，message，model
-
-#### 修改话题阅读数【@LoginAuthorization】
-    1.输入参数：话题id
-    2.修改数据：forum_topic_content(ftc_read)，更新话题阅读数（+1），显示更新后数量，需记录用户已阅读状态（无重复阅读）
-    3.输出参数：success，message,model
-    
-#### 修改回复点赞【@LoginAuthorization】
-    1.输入参数：回复id
-    2.修改数据：forum_topic_reply（ftr_agree），更新话题点赞（+1 or -1），显示更新后数量,需要记录用户点赞状态
-    3.输出参数：success，message,model
-    
-#### 修改回复反对【@LoginAuthorization】
-    1.输出参数：回复id
-    2.修改数据：forum_topic_reply(ftr_oppose)，更新话题反对（+1 or -1），显示更新后数量，需记录用户反对状态
-    3.输出参数：success,message,model
 
 
     
