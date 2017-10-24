@@ -5,10 +5,13 @@
 + 注销
 + 注册
 + 修改密码
-+ 发送账户激活邮件
++ 修改邮箱
++ 验证激活状态
++ 账户激活（发送激活 email）
 + 激活账户（ token 验证）
-+ 图片验证码
-+ 检查验证码（session 判断）
++ 图片验证码（页面生成图片）
++ 检查验证码（比较用户输入是否与图片一致）
++ 忘记密码（发送临时密码 email）
 
 ## 统计 api
 + 访问人数
@@ -132,23 +135,52 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation //登录验证 + 用户激活
 
 request-body{
-   " {"username":"","password":""} "
+   " {"username":"","password":""} "    //JSON String
 }
 response{
     success: true, 
     message: "",  
-    model:{}
 }
 ```
 
-### 发送账户激活邮件
+### 修改邮箱
+```
+requestUrl = "http://localhost:8080/api/account/update-email"
+method = "POST"
+authentication: @LoginAuthorization
+
+request-body{
+   " {"username":"","email":""} "     //JSON String
+}
+response{
+    success: true, 
+    message: "",  
+}
+```
+
+### 验证激活状态
 ```     
 requestUrl = "http://localhost:8080/api/account/activate"
+method = "GET"
+authentication: 
+
+request-params{
+   username: ""
+}
+response{
+    success: true, 
+    message: ""
+}
+```
+
+### 账户激活（发送激活 email）
+```     
+requestUrl = "http://localhost:8080/api/account/activate-email"
 method = "POST"
 authentication: 
 
 request-body{
-   " {"email":""} "  //JSON String
+   " {"email":""} "         //JSON String
 }
 response{
     success: true, 
@@ -172,13 +204,13 @@ response{
 }
 ```
 
-### 图片验证码
+### 图片验证码（页面生成图片）
 ```
 requestUrl = "http://localhost:8080/api/account/captcha"
 method = "GET"
 authentication: 
 
-request-params{
+request{
 
 }
 response-image{
@@ -186,7 +218,7 @@ response-image{
 }
 ```
 
-### 检查验证码（session 判断）
+### 检查验证码（比较用户输入是否与图片一致）
 ```
 requestUrl = "http://localhost:8080/api/account/check-captcha"
 method = "GET"
@@ -197,6 +229,21 @@ request-params{
 }
 response-image{
     success: true,
+    message: ""
+}
+```
+
+### 忘记密码（发送临时密码 email）
+```     
+requestUrl = "http://localhost:8080/api/account/temporary-password-email"
+method = "POST"
+authentication: 
+
+request-body{
+   " {"email":""} "         //JSON String
+}
+response{
+    success: true, 
     message: ""
 }
 ```
