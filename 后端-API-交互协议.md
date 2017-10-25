@@ -89,7 +89,7 @@ method = "POST"
 authentication: 
 
 request-body{
-    " {"username":"","password":""} "   //JSON String
+    " {"username":"","password":""} "   //JSON String , 支持用户名和邮箱（必须符合格式）登录
 }
 response{
     success: true, 
