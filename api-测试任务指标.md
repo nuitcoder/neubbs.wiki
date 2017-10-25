@@ -1,7 +1,7 @@
 + version: 0.0.1
 + release time: 2017-10-25
 + executor：topLynch
-+ expect finish time： 
++ expect finish time： 2017-11-2
 
 
 ### 目的
