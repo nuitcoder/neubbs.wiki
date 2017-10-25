@@ -1,14 +1,14 @@
 # API目录
 ## 账户 api
 + 获取用户信息
++ 获取用户激活状态
 + 登录
 + 注销
 + 注册
 + 修改密码
 + 修改邮箱
-+ 验证激活状态
 + 账户激活（发送激活 email）
-+ 激活账户（ token 验证）
++ 激活账户（ 验证 token）
 + 图片验证码（页面生成图片）
 + 检查验证码（比较用户输入是否与图片一致）
 + 忘记密码（发送临时密码 email）
@@ -63,6 +63,23 @@ response{
     }
 }
 ```
+
+
+### 获取用户激活状态
+```     
+requestUrl = "http://localhost:8080/api/account/state"
+method = "GET"
+authentication: 
+
+request-params{
+   username: ""
+}
+response{
+    success: true, 
+    message: ""
+}
+```
+
 
 
 ### 登录
@@ -158,24 +175,9 @@ response{
 }
 ```
 
-### 验证激活状态
-```     
-requestUrl = "http://localhost:8080/api/account/activate"
-method = "GET"
-authentication: 
-
-request-params{
-   username: ""
-}
-response{
-    success: true, 
-    message: ""
-}
-```
-
 ### 账户激活（发送激活 email）
 ```     
-requestUrl = "http://localhost:8080/api/account/activate-email"
+requestUrl = "http://localhost:8080/api/account/activate"
 method = "POST"
 authentication: 
 
@@ -189,7 +191,7 @@ response{
 ```
 
 
-### 激活账户（ token 验证）
+### 激活账户（ 验证 token）
 ```
 requestUrl = "http://localhost:8080/api/account/validate"
 method = "GET"
@@ -235,7 +237,7 @@ response-image{
 
 ### 忘记密码（发送临时密码 email）
 ```     
-requestUrl = "http://localhost:8080/api/account/temporary-password-email"
+requestUrl = "http://localhost:8080/api/account/forget-password"
 method = "POST"
 authentication: 
 
