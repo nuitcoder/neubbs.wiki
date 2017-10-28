@@ -40,7 +40,8 @@
 requestUrl = "http://localhost:8080/api/account"
 method = "GET"
 authentication: 
-prompt: 未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
+prompt: username（支持 用户名 or 邮箱）,
+        未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
 
 request-params{
       username: "",         //两个参数选1个即可（都输入的话，username 优先）
@@ -50,16 +51,12 @@ response{
     success: true,                  
     message: "",                   
     model:{                        
-            "id": ,        //int
-            "name": "",
+            "username": "",
             "email": "",
             "sex": "",
             "birthday": "",
-            "address": "",
+            "position": "",
             "description": "",
-            "personalprofile": "",
-            "image": "",
-            "createtime": ""
     }
 }
 ```
@@ -70,6 +67,7 @@ response{
 requestUrl = "http://localhost:8080/api/account/state"
 method = "GET"
 authentication: 
+prompt: 
 
 request-params{
    username: ""
@@ -87,9 +85,10 @@ response{
 requestUrl = "http://localhost:8080/api/account/login"
 method = "POST"
 authentication: 
+prompt: username（支持用户名 or 邮箱[必须符合格式] 登录）
 
 request-body{
-    " {"username":"","password":""} "   //JSON String , 支持用户名和邮箱（必须符合格式）登录
+    " {"username":"","password":""} "   //JSON String 
 }
 response{
     success: true, 
