@@ -21,10 +21,7 @@
 + 上传用户头像（未进行压缩图片处理）
 
 ## 话题 api
-+ 发表话题
-+ 发表回复
-+ 删除话题
-+ 删除回复
+
 
 ## 提供管理员帐号用于测试
 1. ahonn-123456
@@ -311,75 +308,3 @@ response{
 
 ***********************************************
 
-### 发表主题
-```
-requestUrl = "http://localhost:8080/api/topic/save"
-method = "POST"
-authentication: @LoginAuthorization，@AccountActivation
-
-request-body{
-   "{
-      "userid": ,           // 用户id，int，例："id": 1  ，不需要 "" 
-      "category":"",        // 1<= length <= 20
-      "title":"",           // 1<= length <= 50
-      "content":""          // 1<= length <= 10000
-   }"
-}
-response{
-    success: true, 
-    message: ""
-}
-```
-
-### 发表回复
-```
-requestUrl = "http://localhost:8080/api/topic/save-reply"
-method = "POST"
-authentication: @LoginAuthorization，@AccountActivation
-
-request-body{
-   "{
-      "userid": ,            // 用户id，int
-      "topicid":  ,          // 话题id，int
-      "content":""           // 1<= length <= 10000
-   }"
-}
-response{
-    success: true, 
-    message: ""
-}
-```
-
-### 删除主题
-```
-requestUrl = "http://localhost:8080/api/topic/remove"
-method = "POST"
-authentication: @LoginAuthorization，@AccountActivation， @AdminRank
-
-request-body{
-   "{
-      "topicid": ,           // 主题id，int
-   }"
-}
-response{
-    success: true, 
-    message: ""
-}
-```
-
-### 删除回复
-```
-requestUrl = "http://localhost:8080/api/topic/remove-reply"
-method = "POST"
-authentication: @LoginAuthorization，@AccountActivation
-
-request-body{
-   "{
-      "replyid":  ,          // 回复id，int
-   }"
-}
-response{
-    success: true, 
-    message: ""
-}
-```
