@@ -7,7 +7,13 @@
 ### 待完成
 + 用户收藏话题功能，设计表与设计业务 api 接口
 + 消息通知系统
-+ 好友模块（可发送私信，即时聊天）
+    - 单用户话题点赞，反对通知话题相关用户
+    - 私信通知
+    - 好友点赞，回复通知
++ 好友模块
+    - 设计数据表，用户关联
+    - 业务 api 设计
+    - 关注，私信，即时聊天
 + 优化工具类
   - org.neusoft.neubbs.util 包
   - 可代码重构，可加入设计模式
@@ -77,7 +83,7 @@
 ```
 requestUrl = "http://localhost:8080/api/topic"
 method = "POST"
-request-body{
+request-body {
    "{
       "userid": ,           // 用户id，int，例："id": 1  ，不需要 "" 
       "category":"",        // 分类，1<= length <= 20
@@ -85,7 +91,7 @@ request-body{
       "content":""          // 内容，1<= length <= 10000
    }"
 }
-response{
+response {
     success: true, 
     message: ""
     model: {
@@ -100,14 +106,14 @@ requestUrl = "http://localhost:8080/api/reply"
 method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 
-request-body{
+request-body {
    "{
       "userid": ,           //回复用户的id 
       "topicid" ,               
       "content": ""          // 1<= length <= 10000
    }"
 }
-response{
+response {
     success: true, 
     message: ""
     model:{
@@ -120,15 +126,15 @@ response{
 + 删除话题
 ```
 requestUrl = "http://localhost:8080/api/topic"
-method = "DELETE"
+method = "POST"
 authentication: @LoginAuthorization，@AdminRank
 
-request-body{
+request-body {
    "{
       "topicid": ,           //话题id 
    }"
 }
-response{
+response {
     success: true, 
     message: ""
 }
@@ -137,15 +143,15 @@ response{
 + 删除回复
 ```
 requestUrl = "http://localhost:8080/api/reply"
-method = "DELETE"
+method = "POST"
 authentication: @LoginAuthorization，@AdminRank
 
-request-body{
+request-body {
    "{
       "replyid": ,           //回复id, int
    }"
 }
-response{
+response {
     success: true, 
     message: ""
 }
@@ -157,12 +163,12 @@ requestUrl = "http://localhost:8080/api/topics"
 method = "GET"
 authentication:
 
-request-params{
+request-params {
     page: ,         //页数，int
     limit: ,        //每页显示数量，int
     category, "";   //话题类别，默认所有 topic 进行获取（用于首页显示）
 }
-response{
+response {
     success: true, 
     message: ""
     model {   //列表
@@ -199,10 +205,10 @@ requestUrl = "http://localhost:8080/api/topic"
 method = "GET"
 authentication:
 
-request-params{
+request-params {
       "topicid": ,           //话题id, int
 }
-response{
+response {
     success: true, 
     message: ""
     model {
@@ -243,10 +249,10 @@ requestUrl = "http://localhost:8080/api/reply"
 method = "GET"
 authentication:
 
-request-params{
+request-params {
       "replyid": ,           //回复id, int
 }
-response{
+response {
     success: true, 
     message: ""
     model {
@@ -265,10 +271,10 @@ response{
 + 修改话题内容
 ```
 requestUrl = "http://localhost:8080/api/topic"
-method = "PUT"
+method = "POST"
 authentication: @LoginAuthorization， @AccountActivation
 
-request-body{
+request-body {
    "{
       "topicid": ,           //话题id, int
       "title": "",           //标题
@@ -276,7 +282,7 @@ request-body{
       "content": ""          //内容 
    }"
 }
-response{
+response {
     success: true, 
     message: ""
 }
@@ -285,16 +291,16 @@ response{
 + 修改回复内容
 ```
 requestUrl = "http://localhost:8080/api/reply"
-method = "PUT"
+method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 
-request-body{
+request-body {
    "{
       "replyid": ,           //回复id, int
       "content", ""          //内容
    }"
 }
-response{
+response {
     success: true, 
     message: ""
 }
