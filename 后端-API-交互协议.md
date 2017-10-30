@@ -38,11 +38,11 @@ authentication:
 prompt: username（支持 用户名 or 邮箱）,
         未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
 
-request-params{
+request-params {
       username: "",         //两个参数选1个即可（都输入的话，username 优先）
       email: ""             
 }
-response{
+response {
     success: true,                  
     message: "",                   
     model:{                        
@@ -64,7 +64,7 @@ method = "GET"
 authentication: 
 prompt: 
 
-request-params{
+request-params {
    username: ""
 }
 response{
@@ -82,7 +82,7 @@ method = "POST"
 authentication: 
 prompt: username（支持用户名 or 邮箱[必须符合格式] 登录）
 
-request-body{
+request-body {
     " {"username":"","password":""} "   //JSON String 
 }
 response{
@@ -101,10 +101,10 @@ requestUrl = "http://localhost:8080/api/account/logout"
 method = "GET"
 authentication: @LoginAuthentication   //登录验证
 
-request{
+request {
       //默认注入本地 token
 }
-response{
+response {
     success: true, 
     message: ""
 }
@@ -117,10 +117,10 @@ requestUrl = "http://localhost:8080/api/account/register"
 method = "POST"
 authentication:
 
-request-body{
+request-body {
      " {"username":"","password":"","email":""} "  //JSON String
 }
-response{
+response {
     success: true, 
     message: "",  
     model:{
@@ -145,10 +145,10 @@ requestUrl = "http://localhost:8080/api/account/update-password"
 method = "POST"
 authentication: @LoginAuthorization，@AccountActivation //登录验证 + 用户激活
 
-request-body{
+request-body {
    " {"username":"","password":""} "    //JSON String
 }
-response{
+response {
     success: true, 
     message: "",  
 }
@@ -160,10 +160,10 @@ requestUrl = "http://localhost:8080/api/account/update-email"
 method = "POST"
 authentication: @LoginAuthorization
 
-request-body{
+request-body {
    " {"username":"","email":""} "     //JSON String
 }
-response{
+response {
     success: true, 
     message: "",  
 }
@@ -175,10 +175,10 @@ requestUrl = "http://localhost:8080/api/account/activate"
 method = "POST"
 authentication: 
 
-request-body{
+request-body {
    " {"email":""} "         //JSON String
 }
-response{
+response {
     success: true, 
     message: ""
 }
@@ -191,10 +191,10 @@ requestUrl = "http://localhost:8080/api/account/validate"
 method = "GET"
 authentication: 
 
-request-params{
+request-params {
     token: ""
 }
-response{
+response {
     success: true, 
     message: ""
 }
@@ -206,10 +206,10 @@ requestUrl = "http://localhost:8080/api/account/captcha"
 method = "GET"
 authentication: 
 
-request{
+request {
 
 }
-response-image{
+response-image {
    captcha.jpg   //页面会直接显示图片验证码
 }
 ```
@@ -220,10 +220,10 @@ requestUrl = "http://localhost:8080/api/account/check-captcha"
 method = "GET"
 authentication: 
 
-request-params{
+request-params {
     captcha:""    //输入验证码
 }
-response-image{
+response-image {
     success: true,
     message: ""
 }
@@ -235,7 +235,7 @@ requestUrl = "http://localhost:8080/api/account/forget-password"
 method = "POST"
 authentication: 
 
-request-body{
+request-body {
    " {"email":""} "         //JSON String
 }
 response{
@@ -258,7 +258,7 @@ request{
 response{
     success: true, 
     message: "",  
-    model:{
+    model: {
         onlineVisitUser: ""
     }
 }
@@ -271,13 +271,13 @@ requestUrl = "http://localhost:8080/api/count/login"
 method = "GET"
 authentication: @LoginAuthorization
 
-request{
+request {
 
 }
 response{
     success: true, 
     message: "",  
-    model:{
+    model: {
         onlineLoginUser: ""
     }
 }
@@ -292,13 +292,13 @@ method = "POST"
 enctype= "multipart/form-data"   // html 表单需添加此属性
 authentication: @LoginAuthorization @AccountActivation
 
-html-form-input{
+html-form-input {
     <form action="api/file/upload-user-image" enctype="multipart/form-data" method="post">
         <input type="file" name="image">   // 此处：name = "image"
         <input type="submit">
     </form>
 }
-response{
+response {
     success: true, 
     message: ""
 }
