@@ -1,23 +1,39 @@
 + version: 1.8
 + release time: 2017-10-30 16:41
 + prompt:（划线表示已经完成） 
-+ specification：[阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) 
-                 ，[阿里巴巴 Java 开发代码规约插件](https://github.com/alibaba/p3c)
-                 ，[Api 设计参考](https://cnodejs.org/api)
++ specification： [阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) ,[阿里巴巴 Java 开发代码规约插件](https://github.com/alibaba/p3c),[Api 设计参考](https://cnodejs.org/api)
 
 ## 一.功能模块需求
 ### 待完成
 + 用户收藏话题功能，设计表与设计业务 api 接口
 + 消息通知系统
 + 好友模块（可发送私信，即时聊天）
-+ 优化工具类（org.neubbs.util 包下，可代码重构，可加入设计模式，参考 jdk 源码，重点java.lang.String , java.util包的 Math 和 Collections）
-+ 使用 Spring Test 框架 模拟 http 测试，对已有 api 进行测试，编写测试脚本（开发人员编写）
-+ mapping.xml 文件优化（根据 Mybatis 语法重构设计，加入事务与缓存）
-+ 搭建 Web 安全框架（建议用 Spring Security 或者 Appache Shiro），初步设计用于防范 CSRF
-+ MySQL 性能优化（设计索引，用户视图，设计部分存储过程，应对复杂 SQL 操作） 
-+ Reids 缓存模块（二八原则，设计需缓存数据，缓存处理业务流程）
-+ 项目架构图，数据库 ER 图，测试实例图（细分 api 功能），需使用专业工具
-+ 远程部署 Tomcat 服务器（热部署 与 热更新），部署远程"线上"环境
++ 优化工具类
+  - org.neusoft.neubbs.util 包
+  - 可代码重构，可加入设计模式
+  - 参考 jdk 源码，重点（java.lang.String , java.util包的 Math 和 Collections）
++ Spring Test 测试框架
+  - 模拟 http
+  - 测试 api
+
++ mapping.xml 文件优化
+  - 根据 Mybatis 语法重构设计，加入事务与缓存
++ 搭建 Web 安全框架
+  - 建议用 Spring Security 或者 Appache Shiro 
+  - 初步设计用于防范 CSRF
++ MySQL 性能优化
+  - 设计索引，
+  - 用户视图
+  - 设计部分存储过程，应对复杂 SQL 操作
++ Reids 缓存模块
+ - 二八原则，设计需缓存数据，
+ - 缓存处理业务流程
++ 画图
+ - 项目架构图
+ - 数据库 ER 图
++ 远程部署 Tomcat 服务器
+ - 热部署 与 热更新
+ - 部署远程"线上"环境
 
 
 ### 正在进行
