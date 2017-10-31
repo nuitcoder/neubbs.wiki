@@ -20,6 +20,14 @@
 ## 文件 api
 + 上传用户头像（未进行压缩图片处理）
 
+## 话题 api
++ 发布话题
++ 发布回复
++ 删除话题
++ 删除回复
++ 修改话题内容
++ 修改回复内容
+
 
 ## 提供管理员帐号用于测试
 1. ahonn-123456
@@ -306,3 +314,120 @@ response {
 
 ***********************************************
 
++ 发布话题
+```
+requestUrl = "http://localhost:8080/api/topic"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+request-body {
+   "{
+      "userid": ,           // 用户id，int，例："id": 1  ，不需要 "" 
+      "category":"",        // 分类，1<= length <= 20
+      "title":"",           // 标题，1<= length <= 50
+      "content":""          // 内容，1<= length <= 10000
+   }"
+}
+response {
+    success: true, 
+    message: ""
+    model: {
+        topicid:  ,        //主题id, int
+    }
+}
+```
+
++ 发布回复
+```
+requestUrl = "http://localhost:8080/api/topic/reply"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+
+request-body {
+   "{
+      "userid": ,           //回复用户的id，int 
+      "topicid" ,           //话题id，int
+      "content": ""         // 1<= length <= 150
+   }"
+}
+response {
+    success: true, 
+    message: ""
+    model:{
+       replyid: ,           //回复id，int
+    }
+}
+```
+
+
++ 删除话题
+```
+requestUrl = "http://localhost:8080/api/topic-remove"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation,@AdminRank
+
+request-body {
+   "{
+      "topicid": ,           //话题id ,int
+   }"
+}
+response {
+    success: true, 
+    message: ""
+}
+```
+
++ 删除回复
+```
+requestUrl = "http://localhost:8080/api/reply-remove"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation,@AdminRank
+
+request-body {
+   "{
+      "replyid": ,           //回复id, int
+   }"
+}
+response {
+    success: true, 
+    message: ""
+}
+```
+
+
++ 修改话题内容
+```
+requestUrl = "http://localhost:8080/api/topic/content-update"
+method = "POST"
+authentication: @LoginAuthorization， @AccountActivation
+
+request-body {
+   "{
+      "topicid": ,           //话题id, int
+      "title": "",           //话题标题
+      "category": ""         //话题分类
+      "content": ""          //话题内容 
+   }"
+}
+response {
+    success: true, 
+    message: ""
+}
+```
+
++ 修改回复内容
+```
+requestUrl = "http://localhost:8080/api/topic/reply/content-update"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+
+request-body {
+   "{
+      "replyid": ,           //回复id, int
+      "content", ""          //回复内容
+   }"
+}
+response {
+    success: true, 
+    message: ""
+}
+```
