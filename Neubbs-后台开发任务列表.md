@@ -125,7 +125,7 @@ response {
 
 + 删除话题
 ```
-requestUrl = "http://localhost:8080/api/topic"
+requestUrl = "http://localhost:8080/api/topic/remove"
 method = "POST"
 authentication: @LoginAuthorization，@AdminRank
 
@@ -142,7 +142,7 @@ response {
 
 + 删除回复
 ```
-requestUrl = "http://localhost:8080/api/reply"
+requestUrl = "http://localhost:8080/api/reply/remove"
 method = "POST"
 authentication: @LoginAuthorization，@AdminRank
 
@@ -270,7 +270,7 @@ response {
 
 + 修改话题内容
 ```
-requestUrl = "http://localhost:8080/api/topic"
+requestUrl = "http://localhost:8080/api/topic/update"
 method = "POST"
 authentication: @LoginAuthorization， @AccountActivation
 
@@ -290,7 +290,7 @@ response {
 
 + 修改回复内容
 ```
-requestUrl = "http://localhost:8080/api/reply"
+requestUrl = "http://localhost:8080/api/reply/update"
 method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 
