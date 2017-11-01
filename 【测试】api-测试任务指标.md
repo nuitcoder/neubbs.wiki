@@ -5,7 +5,7 @@
 
 ## 测试需求
 + 考虑不同情况的 input 与 output，对 api 进行 BUG 测试，安全性测试（权限测试）
-+ 编写相应文档（格式自定义，简洁，可用 markdonw）
++ 编写相应文档（格式自定义，简洁，可用 markdonw or 画图）
 
 ## 测试环境
 + pull Github 最新版本，本地 Tomcat 运行
