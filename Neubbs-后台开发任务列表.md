@@ -64,7 +64,7 @@
 + [x] 【Suvan】异常类设计（api 检测错误信息，抛出异常，由异常类定义 api返回错误信息 与 Log 日志信息）
 
 
-## 二.接口开发
+## 二.接口开发（[后端 API 交互协议](https://github.com/nuitcoder/neubbs/wiki/%E5%90%8E%E7%AB%AF-API-%E4%BA%A4%E4%BA%92%E5%8D%8F%E8%AE%AE)）
 ### 账户 api
 + [x] 获取用户信息
 + [x] 获取用户激活状态
