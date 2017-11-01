@@ -1,7 +1,7 @@
 + version: 0.0.2
 + release time: 2017-11-01 10:30
 + executor：topLynch
-+ expect finish time：
++ expect finish time：2017-11-08
 
 ## 测试需求
 + 考虑不同情况的 input 与 output，对 api 进行 BUG 测试，安全性测试（权限测试）
