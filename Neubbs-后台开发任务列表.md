@@ -1,7 +1,10 @@
 + version: 1.9
 + release time: 2017-11-01 10:18
 + prompt: 功能迭代
-+ specification： [阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) ,[阿里巴巴 Java 开发代码规约插件](https://github.com/alibaba/p3c),[Api 设计参考](https://cnodejs.org/api)
++ specification： 
+   1. [阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) 
+   2. [阿里巴巴 Java 开发代码规约插件](https://github.com/alibaba/p3c)
+   3. [Api 设计参考](https://cnodejs.org/api)
 
 ## 一.功能模块需求
 ### 待完成
