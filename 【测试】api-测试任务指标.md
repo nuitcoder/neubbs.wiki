@@ -18,7 +18,7 @@
 
 ## 待测 api（参考:[后端 API 交互协议](https://github.com/nuitcoder/neubbs/wiki/%E5%90%8E%E7%AB%AF-API-%E4%BA%A4%E4%BA%92%E5%8D%8F%E8%AE%AE)）
 ### 账户 api（测试完成请加入勾选）
-+ [ ] 获取用户信息
++ [x] 获取用户信息
 + [ ] 获取用户激活状态
 + [ ] 登录
 + [ ] 注销
