@@ -258,7 +258,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/count/visit"
 method = "GET"
-authentication: @LoginAuthorizatio
+authentication:
 
 request{
 
@@ -277,7 +277,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/count/login"
 method = "GET"
-authentication: @LoginAuthorization
+authentication:
 
 request {
 
