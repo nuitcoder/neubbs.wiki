@@ -21,6 +21,9 @@
 + 上传用户头像（未进行压缩图片处理）
 
 ## 话题 api
++ 获取话题信息
++ 获取回复信息
++ 获取话题列表（分页，指定数量）
 + 发布话题
 + 发布回复
 + 删除话题
@@ -314,27 +317,117 @@ response {
 
 ***********************************************
 
-+ 发布话题
+
++ 获取话题信息
 ```
 requestUrl = "http://localhost:8080/api/topic"
-method = "POST"
-authentication: @LoginAuthorization，@AccountActivation
-request-body {
-   "{
-      "userid": ,           // 用户id，int，例："id": 1  ，不需要 "" 
-      "category":"",        // 分类，1<= length <= 20
-      "title":"",           // 标题，1<= length <= 50
-      "content":""          // 内容，1<= length <= 10000
-   }"
+method = "GET"
+authentication:
+
+request-params {
+    "topicid": ,           //话题id, int
 }
 response {
-    success: true, 
+    success: true,
     message: ""
-    model: {
-        topicid:  ,        //主题id, int
+    model {
+        "topicid": ,         //话题id，int
+        "title:", "",        //标题
+        "content": "",       //回复内容
+        "agree":  ,          //点赞数, int
+        "agree": ,           //阅读数，int
+        "createtime", ""，   //发表时间（格式：xxx 天前）
+        - user {
+            username: "",    //发表人用户名
+            image: ""        //用户头像地址
+        }
+        - replys{  //回复信息列表
+            -{
+                "replyid": ,         //回复id
+                "content": "",       //回复内容
+                "agree":  ,          //点赞数,int
+                "oppose": ,          //反对数，int
+                "createtime", ""     //发表时间（格式：xxx 天前）
+                - user{
+                    "username": "",      //发表回复用户名
+                    "imaeg": "",         //用户头像地址
+                }
+             },
+            -{
+                ...
+            }
+        }
     }
 }
 ```
+
+
++ 获取回复内容
+```
+requestUrl = "http://localhost:8080/api/reply"
+method = "GET"
+authentication:
+
+request-params {
+    "replyid": ,           //回复id, int
+}
+response {
+    success: true,
+    message: ""
+    model {
+        "replyid": ,         //回复id
+        "content": "",       //回复内容
+        "agree":  ,          //点赞数,int
+        "oppose": ,          //反对数，int
+        "createtime", ""     //发表时间（格式：xxx 天前）
+        - user{
+             "username": "",      //发表回复用户名
+             "image": "",         //用户头像地址
+         }
+     }
+}
+```
+
++ 获取话题信息（分页，指定数量）
+```
+requestUrl = "http://localhost:8080/api/topics"
+method = "GET"
+authentication:
+
+request-params {
+    page: ,         //页数，int
+    limit: ,        //每页显示数量，int
+}
+response {
+    success: true,
+    message: ""
+    model {   //列表
+        -{
+            "topicid": ,         //话题id，int
+            "title:", "",        //标题
+            "category", "",      //分类
+            "content": "",       //回复内容
+            "comment": ,         //评论数
+            "agree":  ,          //点赞数,int
+            "read": ,            //阅读数,int
+            "createtime", ""，   //发表时间
+            "lastreplytime", "",//最后回复时间
+            - user{
+                username: "",   //发表用户名
+                image: ""       //用户头像地址
+            }
+            - lastreplyuser{
+                username: "",   //最后回复用户名
+                image: "",      //最后回复人头像地址
+            }            
+       },
+       -{
+         ....
+        }
+     }
+}
+```
+
 
 + 发布回复
 ```
