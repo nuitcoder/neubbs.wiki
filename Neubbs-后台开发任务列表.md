@@ -54,6 +54,11 @@
   - 热部署 与 热更新
   - 部署远程"线上"环境
 
++ [x] 异常类设计【Suvan】
+   - 自定义异常(/controller/exception)
+   - 项目 异常处理器(/controller/handler/ApiExceptionHandler.java)
+   - 打印异常日志(@ApiException 标注属于 Neubbs 项目异常，实现 IPrintLog 接口 打印日志)
+
 
 ### 正在进行
 + 【Suvan】api 接口开发（需具备 mapper.xml，dao，service，serviceImpl，api，junit test cast 开发模块）
@@ -61,10 +66,6 @@
 + 【AnAndroidXiang】SQL语句联合查询，SQL 语句优化
 + 【topLynch】api 测试（根据项目 wiki 的《后端 API 交互协议》，推荐谷歌插件 postman，考虑不同场景输入与输出，BUG 测试，安全性测试，可要求 api 开发人员修改接口）
 + 【Nancyshan】压力测试（数据库量级用户 CURD测试，量级用户并发测试），无技术限制（Neubbs 已集成 JUnit，可加入新技术栈）
-
-
-### 已完成功能模块
-+ [x] 【Suvan】异常类设计（api 检测错误信息，抛出异常，由异常类定义 api返回错误信息 与 Log 日志信息）
 
 
 ## 二.接口开发（[后端 API 交互协议](https://github.com/nuitcoder/neubbs/wiki/%E5%90%8E%E7%AB%AF-API-%E4%BA%A4%E4%BA%92%E5%8D%8F%E8%AE%AE)）
