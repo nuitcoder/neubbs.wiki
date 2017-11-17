@@ -396,7 +396,7 @@ authentication:
 
 request-params {
     page: ,         //页数，int
-    limit: ,        //每页显示数量，int
+    count: ,        //每页显示数量，int
 }
 response {
     success: true,
