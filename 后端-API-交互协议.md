@@ -390,13 +390,13 @@ response {
 
 ### 获取话题信息（分页，指定数量）
 ```
-requestUrl = "http://localhost:8080/api/topics"
+requestUrl = "http://localhost:8080/api/topics/new"
 method = "GET"
 authentication:
 
 request-params {
     page: ,         //页数，int
-    count: ,        //每页显示数量，int
+    limit: ,        //每页显示数量，int
 }
 response {
     success: true,
