@@ -22,8 +22,8 @@
 
 ## 话题 api
 + 获取话题信息
-+ 获取回复信息
 + 获取话题列表（分页，指定数量）
++ 获取回复信息
 + 发布话题
 + 发布回复
 + 删除话题
@@ -45,7 +45,6 @@
 ```
 requestUrl = "http://localhost:8080/api/account"
 method = "GET"
-authentication: 
 prompt: username（支持 用户名 or 邮箱）,
         未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
 
@@ -72,8 +71,6 @@ response {
 ```     
 requestUrl = "http://localhost:8080/api/account/state"
 method = "GET"
-authentication: 
-prompt: 
 
 request-params {
    username: ""
@@ -126,7 +123,6 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/register"
 method = "POST"
-authentication:
 
 request-body {
      " {"username":"","password":"","email":""} "  //JSON String
@@ -184,7 +180,6 @@ response {
 ```     
 requestUrl = "http://localhost:8080/api/account/activate"
 method = "POST"
-authentication: 
 
 request-body {
    " {"email":""} "         //JSON String
@@ -200,7 +195,6 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/validate"
 method = "GET"
-authentication: 
 
 request-params {
     token: ""
@@ -215,11 +209,7 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/captcha"
 method = "GET"
-authentication: 
 
-request {
-
-}
 response-image {
    captcha.jpg   //页面会直接显示图片验证码
 }
@@ -229,7 +219,6 @@ response-image {
 ```
 requestUrl = "http://localhost:8080/api/account/check-captcha"
 method = "GET"
-authentication: 
 
 request-params {
     captcha:""    //输入验证码
@@ -244,7 +233,6 @@ response-image {
 ```     
 requestUrl = "http://localhost:8080/api/account/forget-password"
 method = "POST"
-authentication: 
 
 request-body {
    " {"email":""} "         //JSON String
@@ -261,11 +249,7 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/count/visit"
 method = "GET"
-authentication:
 
-request{
-
-}
 response{
     success: true, 
     message: "",  
@@ -282,9 +266,6 @@ requestUrl = "http://localhost:8080/api/count/login"
 method = "GET"
 authentication:
 
-request {
-
-}
 response{
     success: true, 
     message: "",  
@@ -322,7 +303,6 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/topic"
 method = "GET"
-authentication:
 
 request-params {
     "topicid": ,           //话题id, int
@@ -331,33 +311,82 @@ response {
     success: true,
     message: ""
     model {
-        "topicid": ,         //话题id，int
-        "title:", "",        //标题
-        "content": "",       //回复内容
-        "agree":  ,          //点赞数, int
-        "agree": ,           //阅读数，int
-        "createtime", ""，   //发表时间（格式：xxx 天前）
+        "category": "",        //话题分类
+        "title:"："",          //标题
+        "comment"："",         //回复数
+        "lastreplytime":"",   //最后回复时间（格式：时间戳）
+        "createtime":"",      //发表时间（格式：时间戳）
+        "topicid": ,          //话题id，int
+        "content": "",        //回复内容
+        "read":  ,            //阅读数, int
+        "agree": ,            //点赞数，int
+        "createtime", ""，    //发表时间（格式：xxx 天前）
         - user {
-            username: "",    //发表人用户名
-            image: ""        //用户头像地址
+            "image": "",      //发表人头像地址
+            "username": ""    //发表人用户名
         }
-        - replys{  //回复信息列表
+        - lastreplyuser {
+            "image": "",        //最后回复人头像地址
+           "username": ""     //最后回复人用户名
+        }
+        - replys{           //回复信息列表
             -{
-                "replyid": ,         //回复id
                 "content": "",       //回复内容
                 "agree":  ,          //点赞数,int
                 "oppose": ,          //反对数，int
                 "createtime", ""     //发表时间（格式：xxx 天前）
+                "replyid": ,         //回复id
                 - user{
-                    "username": "",      //发表回复用户名
-                    "imaeg": "",         //用户头像地址
+                    "image": "",     //发表回复用户头像地址
+                    "username": ""   //发表回复用户名
                 }
              },
             -{
                 ...
-            }
+             }
         }
     }
+}
+```
+
+### 获取话题列表（分页，指定数量）
+```
+requestUrl = "http://localhost:8080/api/topics/new"
+method = "GET"
+prompt: 可不输入limit，即使用默认值 25（可修改 resources/neubbs.properties 相应配置）
+
+request-params {
+    limit: ,        //每页显示数量，int
+    page: ,         //跳转到指定的页数，int
+}
+response {
+    success: true,
+    message: ""
+    model {      //话题列表
+        -{
+             "category": "",        //话题分类
+             "title:"："",          //标题
+             "comment"："",         //回复数
+             "lastreplytime":"",   //最后回复时间（格式：时间戳）
+             "createtime":"",      //发表时间（格式：时间戳）
+             "topicid": ,          //话题id，int
+             "content": "",        //回复内容
+             "read":  ,            //阅读数, int
+             "agree": ,            //点赞数，int
+             "createtime", ""，    //发表时间（格式：xxx 天前）
+             - user {
+               "image": "",      //发表人头像地址
+               "username": ""    //发表人用户名
+             }
+             - lastreplyuser {
+               "image": "",        //最后回复人头像地址
+               "username": ""     //最后回复人用户名
+             }
+         },
+        -{
+         ...
+         }
+     }
 }
 ```
 
@@ -366,7 +395,6 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/reply"
 method = "GET"
-authentication:
 
 request-params {
     "replyid": ,           //回复id, int
@@ -379,51 +407,11 @@ response {
         "content": "",       //回复内容
         "agree":  ,          //点赞数,int
         "oppose": ,          //反对数，int
-        "createtime", ""     //发表时间（格式：xxx 天前）
+        "createtime", ""     //发表时间（格式：时间戳）
         - user{
              "username": "",      //发表回复用户名
              "image": "",         //用户头像地址
          }
-     }
-}
-```
-
-### 获取话题信息（分页，指定数量）
-```
-requestUrl = "http://localhost:8080/api/topics/new"
-method = "GET"
-authentication:
-
-request-params {
-    page: ,         //页数，int
-    limit: ,        //每页显示数量，int
-}
-response {
-    success: true,
-    message: ""
-    model {   //列表
-        -{
-            "topicid": ,         //话题id，int
-            "title:", "",        //标题
-            "category", "",      //分类
-            "content": "",       //回复内容
-            "comment": ,         //评论数
-            "agree":  ,          //点赞数,int
-            "read": ,            //阅读数,int
-            "createtime", ""，   //发表时间
-            "lastreplytime", "",//最后回复时间
-            - user{
-                username: "",   //发表用户名
-                image: ""       //用户头像地址
-            }
-            - lastreplyuser{
-                username: "",   //最后回复用户名
-                image: "",      //最后回复人头像地址
-            }            
-       },
-       -{
-         ....
-        }
      }
 }
 ```
