@@ -403,11 +403,11 @@ response {
     success: true,
     message: ""
     model {
-        "replyid": ,         //回复id
         "content": "",       //回复内容
         "agree":  ,          //点赞数,int
         "oppose": ,          //反对数，int
         "createtime", ""     //发表时间（格式：时间戳）
+        "replyid": ,         //回复id
         - user{
              "username": "",      //发表回复用户名
              "image": "",         //用户头像地址
