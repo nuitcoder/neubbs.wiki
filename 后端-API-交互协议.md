@@ -281,15 +281,16 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/file/image"
 method = "POST"
-enctype= "multipart/form-data"   // html 表单需添加此属性
 authentication: @LoginAuthorization @AccountActivation
 
+enctype= "multipart/form-data"   // html 表单需添加此属性
 html-form-input {
     <form action="api/file/upload-user-image" enctype="multipart/form-data" method="post">
-        <input type="file" name="image">   // 此处：name = "image"
+        <input type="file" name="image">   // 此处：name = "avatorImage"
         <input type="submit">
     </form>
 }
+
 response {
     success: true, 
     message: ""
