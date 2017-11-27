@@ -314,21 +314,21 @@ response {
     model {
         "category": "",        //话题分类
         "title:"："",          //标题
-        "comment"："",         //回复数
         "lastreplytime":"",   //最后回复时间（格式：时间戳）
         "createtime":"",      //发表时间（格式：时间戳）
         "topicid": ,          //话题id，int
+        "replies"："",         //回复数
         "content": "",        //回复内容
         "read":  ,            //阅读数, int
         "agree": ,            //点赞数，int
         "createtime", ""，    //发表时间（格式：xxx 天前）
         - user {
-            "image": "",      //发表人头像地址
             "username": ""    //发表人用户名
+            "avator": "",      //发表人头像地址
         }
         - lastreplyuser {
-            "image": "",        //最后回复人头像地址
            "username": ""     //最后回复人用户名
+           "avator": "",        //最后回复人头像地址
         }
         - replys{           //回复信息列表
             -{
@@ -338,8 +338,8 @@ response {
                 "createtime", ""     //发表时间（格式：xxx 天前）
                 "replyid": ,         //回复id
                 - user{
-                    "image": "",     //发表回复用户头像地址
-                    "username": ""   //发表回复用户名
+                    "username": ""    //发表回复用户名
+                    "avator": "",     //发表回复用户头像地址
                 }
              },
             -{
@@ -367,21 +367,21 @@ response {
         -{
              "category": "",        //话题分类
              "title:"："",          //标题
-             "comment"："",         //回复数
              "lastreplytime":"",   //最后回复时间（格式：时间戳）
              "createtime":"",      //发表时间（格式：时间戳）
              "topicid": ,          //话题id，int
+             "replies"："",         //回复数
              "content": "",        //回复内容
              "read":  ,            //阅读数, int
              "agree": ,            //点赞数，int
              "createtime", ""，    //发表时间（格式：xxx 天前）
              - user {
-               "image": "",      //发表人头像地址
-               "username": ""    //发表人用户名
+               "username": ""      //发表人用户名
+               "avator": "",       //发表人头像地址
              }
              - lastreplyuser {
-               "image": "",        //最后回复人头像地址
-               "username": ""     //最后回复人用户名
+               "username": ""      //最后回复人用户名
+               "avator": "",       //最后回复人头像地址
              }
          },
         -{
@@ -411,7 +411,7 @@ response {
         "replyid": ,         //回复id
         - user{
              "username": "",      //发表回复用户名
-             "image": "",         //用户头像地址
+             "avator": "",         //用户头像地址
          }
      }
 }
