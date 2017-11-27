@@ -279,7 +279,7 @@ response{
 
 ### 上传用户头像（未进行压缩图片处理）
 ```
-requestUrl = "http://localhost:8080/api/file/image"
+requestUrl = "http://localhost:8080/api/file/avator"
 method = "POST"
 authentication: @LoginAuthorization @AccountActivation
 
