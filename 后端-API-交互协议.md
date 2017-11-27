@@ -305,7 +305,7 @@ requestUrl = "http://localhost:8080/api/topic"
 method = "GET"
 
 request-params {
-    "topicid": ,           //话题id, int
+    "topicid": "",           //话题id
 }
 response {
     success: true,
@@ -356,8 +356,8 @@ method = "GET"
 prompt: 可不输入limit，即使用默认值 25（可修改 resources/neubbs.properties 相应配置）
 
 request-params {
-    limit: ,        //每页显示数量，int
-    page: ,         //跳转到指定的页数，int
+    limit: "",        //每页显示数量
+    page: "",         //跳转到指定的页数
 }
 response {
     success: true,
@@ -397,7 +397,7 @@ requestUrl = "http://localhost:8080/api/reply"
 method = "GET"
 
 request-params {
-    "replyid": ,           //回复id, int
+    "replyid": "",           //回复id
 }
 response {
     success: true,
