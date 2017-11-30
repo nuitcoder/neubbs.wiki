@@ -1,5 +1,5 @@
-+ version: 1.9
-+ release time: 2017-11-01 10:18
++ version: 2.0
++ release time: 2017-11-30 18:07
 + prompt: 功能迭代
 + specification： 
    1. [阿里巴巴Java开发手册（终极版）.pdf](https://github.com/alibaba/p3c/blob/master/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4Java%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C%EF%BC%88%E7%BB%88%E6%9E%81%E7%89%88%EF%BC%89.pdf) 
@@ -93,8 +93,8 @@
 
 ### 话题 api
 + [x] 查询话题信息
-+ [x] 查询回复信息
 + [x] 查询话题列表（分页，指定数量）
++ [x] 查询回复信息
 + [x] 发布话题
 + [x] 发布回复
 + [x] 删除话题
@@ -109,3 +109,21 @@
 + 话题收藏
 + 话题分享
 + 消息通知（未读消息与以读消息）
+
+
+## 三.开发环境
+### MySQL 5.7
+- 腾讯云服务器
+- 数据 CURD
+### Redis 3.2.100
+- 腾讯云服务器
+- 目前用前用于邮件服务计时器（单用户发送间隔 60s）
+### FTP
+- 腾讯云服务器
+- window server 2012 自带 FTP 服务
+- Neubbs 图片服务器，用户头像上传与储存
+
+### Nginx 1.13.7
+- 腾讯云服务器
+- Http 代理访问服务器
+- 访问 Neubbs FTP 目录，用于访问用户图片文件
