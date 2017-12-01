@@ -410,7 +410,6 @@ authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
    "{
-      "userid": ,             //int，发表用户id
       "category": "",         //话题分类
       "title": "",            //话题标题
       "content": ""           // 1<= length <= 10000
@@ -434,7 +433,6 @@ authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
    "{
-      "userid": ,           //回复用户的id，int
       "topicid" ,           //话题id，int
       "content": ""         // 1<= length <= 150
    }"
