@@ -365,11 +365,15 @@ response {
 
 ### 获取话题总页数
 ```
-requestUrl = "http://localhost:8080/api/topic/pages"
+requestUrl = "http://localhost:8080/api/topics/pages"
 method = "GET"
+prompt:
+   a.不能同时输入 category 和 usernmae 参数（二选其一）
 
 request-params {
     "limit": "",           //可选，每页显示数量（如未输入该参数，默认是 25, 可修改 neubbs.properties 相应字段）
+    "category", "",        //可选，类别显示
+    "username", ""         //可选，用户名显示
 }
 response {
     success: true,
