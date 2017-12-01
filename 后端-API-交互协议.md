@@ -24,6 +24,7 @@
 + 获取话题信息
 + 获取话题列表（分页，指定数量）
 + 获取回复信息
++ 获取话题总页数
 + 获取所有话题分类
 + 发布话题
 + 发布回复
@@ -423,6 +424,22 @@ response {
 }
 ```
 
+### 获取话题总页数
+```
+requestUrl = "http://localhost:8080/api/topic/pages"
+method = "GET"
+
+request-params {
+    "limit": "",           //可选，每页显示数量（如未输入该参数，默认是 25, 可修改 neubbs.properties 相应字段）
+}
+response {
+    success: true,
+    message: ""
+    model {
+       "totalpages": ""  //话题总页数
+    }
+}
+```
 
 ### 获取所有话题分类
 ```
@@ -433,7 +450,7 @@ response {
     success: true,
     message: ""
     model {
-        categorys{
+        "categorys" :{
             "分类 1",
             "分类 2"，
             ......
