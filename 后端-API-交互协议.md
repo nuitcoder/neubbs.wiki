@@ -352,7 +352,7 @@ response {
 
 ### 获取话题列表（分页，指定数量）
 ```
-requestUrl = "http://localhost:8080/api/topics/new"
+requestUrl = "http://localhost:8080/api/topics"
 method = "GET"
 prompt:
    a.必须输入 page 参数
