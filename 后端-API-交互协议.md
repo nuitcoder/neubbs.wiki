@@ -423,6 +423,25 @@ response {
 ```
 
 
+### 获取所有话题分类
+```
+requestUrl = "http://localhost:8080/api/topic/categorys"
+method = "GET"
+
+response {
+    success: true,
+    message: ""
+    model {
+        categorys{
+            "分类 1",
+            "分类 2"，
+            ......
+        } 
+    }
+}
+```
+
+
 ### 发布回复
 ```
 requestUrl = "http://localhost:8080/api/topic/reply"
