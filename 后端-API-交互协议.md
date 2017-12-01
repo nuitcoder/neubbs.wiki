@@ -1,109 +1,67 @@
-# API目录
-## 账户 api
-+ [获取用户信息](#获取用户信息)
-+ [获取用户激活状态](#获取用户激活状态)
-+ [登录](#登录)
-+ [注销](#注销)
-+ [注册](#注册)
-+ [修改密码](#修改密码)
-+ [修改邮箱](#修改邮箱)
-+ [账户激活](#账户激活)
-+ [激活账户]()
-+ 图片验证码
-+ 检查验证码
-+ 忘记密码
+# 目录
++ [测试账号](#测试账号)
++ [账号](#账号)
+  + [登录](#登录)
+  + [注销](#注销)
+  + [注册](#注册)
+  + [修改密码](#修改密码)
+  + [修改邮箱](#修改邮箱)
+  + [账户激活](#账户激活)
+  + [激活账户](#激活账户)
+  + [图片验证码](#图片验证码)
+  + [检查验证码](#检查验证码)
+  + [忘记密码](#忘记密码)
+  + [获取用户信息](#获取用户信息)
+  + [获取用户激活状态](#获取用户激活状态)
 
-## 统计 api
-+ 访问人数
-+ 登录人数
++ [话题](#话题)
+  + [获取话题信息](#获取话题信息)
+  + [获取话题列表](#获取话题列表)
+  + [获取回复信息](#获取回复信息)
+  + [获取话题总页数](#获取话题总页数)
+  + [获取所有话题分类](#获取所有话题分类)
+  + [发布话题](#发布话题)
+  + [发布回复](#发布回复)
+  + [删除话题](#删除话题)
+  + [删除回复](#删除回复)
+  + [修改话题内容](#修改话题内容)
+  + [修改回复内容](#修改回复内容)
 
-## 文件 api
-+ 上传用户头像（未进行压缩图片处理）
++ [统计](#统计)
+  + [访问人数](#访问人数)
+  + [登录人数](#登录人数)
 
-## 话题 api
-+ 获取话题信息
-+ 获取话题列表（分页，指定数量）
-+ 获取回复信息
-+ 获取话题总页数
-+ 获取所有话题分类
-+ 发布话题
-+ 发布回复
-+ 删除话题
-+ 删除回复
-+ 修改话题内容
-+ 修改回复内容
++ [文件](#文件)
+  + [上传用户头像](#上传用户头像)
 
+## 测试账号
++ ahonn-123456
++ AnAndroidXiang-123456
++ kayye-123456
++ topLynch-123456
++ Nancyshan-123456
++ suvan-123456
 
-## 提供管理员帐号用于测试
-1. ahonn-123456
-2. AnAndroidXiang-123456
-3. kayye-123456
-4. topLynch-123456
-5. Nancyshan-123456
-6. suvan-123456
-
-***********************************************
-### 获取用户信息
-```
-requestUrl = "http://localhost:8080/api/account"
-method = "GET"
-prompt: username（支持 用户名 or 邮箱）,
-        未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
-
-request-params {
-      username: "",         //两个参数选1个即可（都输入的话，username 优先）
-      email: ""             
-}
-response {
-    success: true,                  
-    message: "",                   
-    model:{                        
-            "username": "",
-            "email": "",
-            "sex": "",
-            "birthday": "",
-            "position": "",
-            "description": "",
-    }
-}
-```
-
-
-### 获取用户激活状态
-```     
-requestUrl = "http://localhost:8080/api/account/state"
-method = "GET"
-
-request-params {
-   username: ""
-}
-response{
-    success: true, 
-    message: ""
-}
-```
-
-
+## 账号
 
 ### 登录
 ```
 requestUrl = "http://localhost:8080/api/account/login"
 method = "POST"
-authentication: 
+authentication:
 prompt: username（支持用户名 or 邮箱[必须符合格式] 登录）
 
 request-body {
-    " {"username":"","password":""} "   //JSON String 
+    " {"username":"","password":""} "   //JSON String
 }
 response{
-    success: true, 
-    message: ""  
+    success: true,
+    message: ""
     model:{
             "authentication": "",    //JWT token
     }
 }
 ```
-
 
 ### 注销
 ```
@@ -115,11 +73,10 @@ request {
       //默认注入本地 token
 }
 response {
-    success: true, 
+    success: true,
     message: ""
 }
 ```
-
 
 ### 注册
 ```
@@ -130,8 +87,8 @@ request-body {
      " {"username":"","password":"","email":""} "  //JSON String
 }
 response {
-    success: true, 
-    message: "",  
+    success: true,
+    message: "",
     model:{
             "id": ,        //int
             "name": "",
@@ -147,7 +104,6 @@ response {
 }
 ```
 
-
 ### 修改密码
 ```
 requestUrl = "http://localhost:8080/api/account/update-password"
@@ -158,8 +114,8 @@ request-body {
    " {"username":"","password":""} "    //JSON String
 }
 response {
-    success: true, 
-    message: "",  
+    success: true,
+    message: "",
 }
 ```
 
@@ -173,13 +129,13 @@ request-body {
    " {"username":"","email":""} "     //JSON String
 }
 response {
-    success: true, 
-    message: "",  
+    success: true,
+    message: "",
 }
 ```
 
-### 账户激活（发送激活 email）
-```     
+### 账户激活
+```
 requestUrl = "http://localhost:8080/api/account/activate"
 method = "POST"
 
@@ -187,13 +143,13 @@ request-body {
    " {"email":""} "         //JSON String
 }
 response {
-    success: true, 
+    success: true,
     message: ""
 }
 ```
 
 
-### 激活账户（ 验证 token）
+### 激活账户
 ```
 requestUrl = "http://localhost:8080/api/account/validate"
 method = "GET"
@@ -202,12 +158,12 @@ request-params {
     token: ""
 }
 response {
-    success: true, 
+    success: true,
     message: ""
 }
 ```
 
-### 图片验证码（页面生成图片）
+### 图片验证码
 ```
 requestUrl = "http://localhost:8080/api/account/captcha"
 method = "GET"
@@ -217,7 +173,7 @@ response-image {
 }
 ```
 
-### 检查验证码（比较用户输入是否与图片一致）
+### 检查验证码
 ```
 requestUrl = "http://localhost:8080/api/account/check-captcha"
 method = "GET"
@@ -231,8 +187,8 @@ response-image {
 }
 ```
 
-### 忘记密码（发送临时密码 email）
-```     
+### 忘记密码
+```
 requestUrl = "http://localhost:8080/api/account/forget-password"
 method = "POST"
 
@@ -240,67 +196,51 @@ request-body {
    " {"email":""} "         //JSON String
 }
 response{
-    success: true, 
+    success: true,
     message: ""
 }
 ```
 
-***********************************************
-
-### 在线访问人数
+### 获取用户信息
 ```
-requestUrl = "http://localhost:8080/api/count/visit"
+requestUrl = "http://localhost:8080/api/account"
 method = "GET"
+prompt: username（支持 用户名 or 邮箱）,
+        未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
 
-response{
-    success: true, 
-    message: "",  
-    model: {
-        onlineVisitUser: ""
-    }
+request-params {
+      username: "",         //两个参数选1个即可（都输入的话，username 优先）
+      email: ""
 }
-```
-
-
-### 在线登录人数
-```
-requestUrl = "http://localhost:8080/api/count/login"
-method = "GET"
-authentication:
-
-response{
-    success: true, 
-    message: "",  
-    model: {
-        onlineLoginUser: ""
-    }
-}
-```
-
-***********************************************
-
-### 上传用户头像（未进行压缩图片处理）
-```
-requestUrl = "http://localhost:8080/api/file/avator"
-method = "POST"
-authentication: @LoginAuthorization @AccountActivation
-
-enctype= "multipart/form-data"   // html 表单需添加此属性
-html-form-input {
-    <form action="api/file/upload-user-image" enctype="multipart/form-data" method="post">
-        <input type="file" name="image">   // 此处：name = "avatorImage"
-        <input type="submit">
-    </form>
-}
-
 response {
-    success: true, 
+    success: true,
+    message: "",
+    model:{
+            "username": "",
+            "email": "",
+            "sex": "",
+            "birthday": "",
+            "position": "",
+            "description": "",
+    }
+}
+```
+
+### 获取用户激活状态
+```
+requestUrl = "http://localhost:8080/api/account/state"
+method = "GET"
+
+request-params {
+   username: ""
+}
+response{
+    success: true,
     message: ""
 }
 ```
 
-***********************************************
-
+## 话题
 
 ### 获取话题信息
 ```
@@ -352,14 +292,14 @@ response {
 }
 ```
 
-### 获取话题列表（分页，指定数量）
+### 获取话题列表
 ```
 requestUrl = "http://localhost:8080/api/topics"
 method = "GET"
 prompt:
    a.必须输入 page 参数
    b.不能同时输入 category 和 usernmae 参数（二选其一）
-   
+
 
 request-params {
     page: "",         //必须，跳转到指定页数
@@ -397,7 +337,6 @@ response {
      }
 }
 ```
-
 
 ### 获取回复内容
 ```
@@ -454,11 +393,10 @@ response {
             "分类 1",
             "分类 2"，
             ......
-        } 
+        }
     }
 }
 ```
-
 
 ### 发布回复
 ```
@@ -468,20 +406,19 @@ authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
    "{
-      "userid": ,           //回复用户的id，int 
+      "userid": ,           //回复用户的id，int
       "topicid" ,           //话题id，int
       "content": ""         // 1<= length <= 150
    }"
 }
 response {
-    success: true, 
+    success: true,
     message: ""
     model:{
        replyid: ,           //回复id，int
     }
 }
 ```
-
 
 ### 删除话题
 ```
@@ -495,7 +432,7 @@ request-body {
    }"
 }
 response {
-    success: true, 
+    success: true,
     message: ""
 }
 ```
@@ -512,11 +449,10 @@ request-body {
    }"
 }
 response {
-    success: true, 
+    success: true,
     message: ""
 }
 ```
-
 
 ### 修改话题内容
 ```
@@ -529,11 +465,11 @@ request-body {
       "topicid": ,           //话题id, int
       "title": "",           //话题标题
       "category": ""         //话题分类
-      "content": ""          //话题内容 
+      "content": ""          //话题内容
    }"
 }
 response {
-    success: true, 
+    success: true,
     message: ""
 }
 ```
@@ -551,7 +487,60 @@ request-body {
    }"
 }
 response {
-    success: true, 
+    success: true,
+    message: ""
+}
+```
+
+## 统计
+
+### 在线访问人数
+```
+requestUrl = "http://localhost:8080/api/count/visit"
+method = "GET"
+
+response{
+    success: true,
+    message: "",
+    model: {
+        onlineVisitUser: ""
+    }
+}
+```
+
+### 在线登录人数
+```
+requestUrl = "http://localhost:8080/api/count/login"
+method = "GET"
+authentication:
+
+response{
+    success: true,
+    message: "",
+    model: {
+        onlineLoginUser: ""
+    }
+}
+```
+
+## 文件
+
+### 上传用户头像
+```
+requestUrl = "http://localhost:8080/api/file/avator"
+method = "POST"
+authentication: @LoginAuthorization @AccountActivation
+
+enctype= "multipart/form-data"   // html 表单需添加此属性
+html-form-input {
+    <form action="api/file/upload-user-image" enctype="multipart/form-data" method="post">
+        <input type="file" name="image">   // 此处：name = "avatorImage"
+        <input type="submit">
+    </form>
+}
+
+response {
+    success: true,
     message: ""
 }
 ```
