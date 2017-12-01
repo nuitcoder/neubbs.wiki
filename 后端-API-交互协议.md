@@ -354,11 +354,16 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/topics/new"
 method = "GET"
-prompt: 可不输入limit，即使用默认值 25（可修改 resources/neubbs.properties 相应配置）
+prompt:
+   a.必须输入 page 参数
+   b.不能同时输入 category 和 usernmae 参数（二选其一）
+   
 
 request-params {
-    limit: "",        //每页显示数量
-    page: "",         //跳转到指定的页数
+    page: "",         //必须，跳转到指定页数
+    limit: "",        //可选（默认值 25, 可修改 neubbs.properties）
+    category: "",     //可选，指定话题类别（分类获取, 结果集 category 字段）
+    username: ""      //可选，指定用户名（用户名获取，结果集无 user 集合字段）
 }
 response {
     success: true,
