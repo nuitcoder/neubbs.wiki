@@ -398,6 +398,30 @@ response {
 }
 ```
 
+### 发布话题
+```
+requestUrl = "http://localhost:8080/api/topic"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+
+request-body {
+   "{
+      "userid": ,             //int，发表用户id
+      "category": "",         //话题分类
+      "title": "",            //话题标题
+      "content": ""           // 1<= length <= 10000
+   }"
+}
+response {
+    success: true,
+    message: ""
+    model:{
+       topicid: ,           //int,话题id
+    }
+}
+```
+
+
 ### 发布回复
 ```
 requestUrl = "http://localhost:8080/api/topic/reply"
