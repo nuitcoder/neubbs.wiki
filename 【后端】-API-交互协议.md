@@ -482,7 +482,7 @@ response {
 
 ### 修改话题内容
 ```
-requestUrl = "http://localhost:8080/api/topic/content-update"
+requestUrl = "http://localhost:8080/api/topic-update"
 method = "POST"
 authentication: @LoginAuthorization， @AccountActivation
 
@@ -502,7 +502,7 @@ response {
 
 ### 修改回复内容
 ```
-requestUrl = "http://localhost:8080/api/topic/reply/content-update"
+requestUrl = "http://localhost:8080/api/topic/reply-update"
 method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 
