@@ -68,13 +68,12 @@ response{
 requestUrl = "http://localhost:8080/api/account/logout"
 method = "GET"
 authentication: @LoginAuthentication   //登录验证
+prompt：用户需登录，才能注销
 
-request {
-      //默认注入本地 token
-}
 response {
     success: true,
-    message: ""
+    message: "",
+    model: []
 }
 ```
 
@@ -90,16 +89,15 @@ response {
     success: true,
     message: "",
     model:{
-            "id": ,        //int
-            "name": "",
-            "email": "",
-            "sex": "",
-            "birthday": "",
-            "address": "",
-            "description": "",
-            "personalprofile": "",
-            "image": "",
-            "createtime": ""
+            "username": "",      //用户名
+            "email": "",         //邮箱
+            "sex": "",           //性别
+            "birthday": "",      //出生年月日
+            "position": "",      //所在地
+            "description": "",   //描述
+            "avator": "",        //用户头像地址（默认头像 http 地址）  
+            "state": ,           //int，激活状态
+            "createtime": ""     //注册时间
     }
 }
 ```
@@ -108,7 +106,7 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/update-password"
 method = "POST"
-authentication: @LoginAuthorization，@AccountActivation //登录验证 + 用户激活
+authentication: @LoginAuthorization，@AccountActivation 
 
 request-body {
    " {"username":"","password":""} "    //JSON String
@@ -116,6 +114,7 @@ request-body {
 response {
     success: true,
     message: "",
+    model: ""
 }
 ```
 
@@ -131,6 +130,7 @@ request-body {
 response {
     success: true,
     message: "",
+    model: []
 }
 ```
 
@@ -138,13 +138,18 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/activate"
 method = "POST"
+prompt： 同用户发送激活邮件间隔 60s，重复调用接口会提示 {success: false; message: wait for timer; model: {...} }
+         且出现 $.model.timer，表示同用户下次发送邮件剩余时间
 
 request-body {
    " {"email":""} "         //JSON String
 }
 response {
     success: true,
-    message: ""
+    message: "",
+    model: {
+       timer: ;   //int,用户下次可发送邮件倒计时（60s 间隔）
+    }
 }
 ```
 
@@ -159,7 +164,8 @@ request-params {
 }
 response {
     success: true,
-    message: ""
+    message: "",
+    model: []
 }
 ```
 
@@ -167,9 +173,10 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/captcha"
 method = "GET"
+prompt： 页面会生成图片验证.jpeg, 并 session 储存相应验证码文本
 
 response-image {
-   captcha.jpg   //页面会直接显示图片验证码
+   captcha.jpeg  //图片验证码
 }
 ```
 
@@ -179,11 +186,12 @@ requestUrl = "http://localhost:8080/api/account/check-captcha"
 method = "GET"
 
 request-params {
-    captcha:""    //输入验证码
+    captcha: ""    //输入验证码文本（根据 captcha 验证码图片）
 }
 response-image {
     success: true,
-    message: ""
+    message: ""，
+    model: []
 }
 ```
 
@@ -191,13 +199,16 @@ response-image {
 ```
 requestUrl = "http://localhost:8080/api/account/forget-password"
 method = "POST"
+prompt: 将会自动生成随机密码，数据库修改用户密码
+        并向用户邮箱，发送已修改为临时密码提示信息
 
 request-body {
    " {"email":""} "         //JSON String
 }
 response{
     success: true,
-    message: ""
+    message: "",
+    model: []
 }
 ```
 
@@ -205,17 +216,16 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/account"
 method = "GET"
-prompt: username（支持 用户名 or 邮箱）,
-        未登录（只判断用户存在），已登录（判断存在，且获取用户信息）
+prompt: username（支持 用户名 or 邮箱）
 
 request-params {
       username: "",         //两个参数选1个即可（都输入的话，username 优先）
-      email: ""
+      email: ""             //可选
 }
 response {
-    success: true,
+    success: true,         //true-用户存在，false-用户不存在
     message: "",
-    model:{
+    model:{               //未登录不显示用户信息，已登陆，显示用户信息
             "username": "",
             "email": "",
             "sex": "",
@@ -232,11 +242,12 @@ requestUrl = "http://localhost:8080/api/account/state"
 method = "GET"
 
 request-params {
-   username: ""
+   username: ""      //必选（支持 用户名 or 邮箱）
 }
 response{
     success: true,
-    message: ""
+    message: ""，
+    model: []
 }
 ```
 
