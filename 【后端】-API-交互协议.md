@@ -257,42 +257,46 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/topic"
 method = "GET"
+prompt: 每次调用接口，阅读数自动 +1
 
 request-params {
-    "topicid": "",           //话题id
+    "topicid": "",            //话题id
 }
 response {
     success: true,
     message: ""
     model {
-        "category": "",        //话题分类
         "title:"："",          //标题
-        "lastreplytime":"",   //最后回复时间（格式：时间戳）
-        "createtime":"",      //发表时间（格式：时间戳）
-        "topicid": ,          //话题id，int
-        "replies"："",         //回复数
-        "content": "",        //回复内容
-        "read":  ,            //阅读数, int
-        "agree": ,            //点赞数，int
-        "createtime", ""，    //发表时间（格式：xxx 天前）
+        "replies": ,           //int, 回复数
+        "lastreplytime":"",    //最后回复时间（格式：时间戳）
+        "createtime", ""，     //发表时间（格式：时间戳）
+        "topicid": ,           //int, 话题id
+        "content": "",         //回复内容
+        "read":  ,             //int, 阅读数
+        "like": ,              //int, 喜欢人数
+        - category {
+            "id": "",          //String, 话题昵称
+            "name": ""         //话题名称
+         }
         - user {
-            "username": ""    //发表人用户名
-            "avator": "",      //发表人头像地址
+            "username": ""     //发表人用户名
+            "avator": ""       //发表人头像地址
         }
         - lastreplyuser {
            "username": ""     //最后回复人用户名
-           "avator": "",        //最后回复人头像地址
+           "avator": ""       //最后回复人头像地址
         }
-        - replys{           //回复信息列表
+        - replys{      //回复信息列表
             -{
+                "topicid": ,         //int，对应话题 id
                 "content": "",       //回复内容
-                "agree":  ,          //点赞数,int
-                "oppose": ,          //反对数，int
-                "createtime", ""     //发表时间（格式：xxx 天前）
-                "replyid": ,         //回复id
-                - user{
-                    "username": ""    //发表回复用户名
-                    "avator": "",     //发表回复用户头像地址
+                "agree":  ,          //int，点赞数,
+                "oppose": ,          //int，反对数
+                "createtime": ""     //发表时间（格式：时间戳）
+                "replyid": ,         //int，该回复 id
+                - user {
+                    "username": ""   //发表回复用户名
+                    "avator": ""     //发表回复用户头像地址
                 }
              },
             -{
@@ -361,11 +365,11 @@ response {
     success: true,
     message: ""
     model {
+        "topicid": ,         //int, 对应话题 id
         "content": "",       //回复内容
         "agree":  ,          //点赞数,int
         "oppose": ,          //反对数，int
         "createtime", ""     //发表时间（格式：时间戳）
-        "replyid": ,         //回复id
         - user{
              "username": "",      //发表回复用户名
              "avator": "",         //用户头像地址
