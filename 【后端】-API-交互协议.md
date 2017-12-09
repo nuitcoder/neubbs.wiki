@@ -52,13 +52,15 @@ authentication:
 prompt: username（支持用户名 or 邮箱[必须符合格式] 登录）
 
 request-body {
-    " {"username":"","password":""} "   //JSON String
+   "username": "",    //必选，用户名
+   "password": ""     //必选，用户密码
 }
 response{
     success: true,
     message: ""
     model:{
-            "authentication": "",    //JWT token
+         "state" ,               //boolean，账户激活状态（true-已激活，false-未激活）  
+         "authentication": ""    //前后端认证信息（Cookie 内）
     }
 }
 ```
@@ -83,7 +85,9 @@ requestUrl = "http://localhost:8080/api/account/register"
 method = "POST"
 
 request-body {
-     " {"username":"","password":"","email":""} "  //JSON String
+    "username": "",    //必选，用户名
+    "password": "",    //必选，用户密码
+    "email": ""        //必选用户邮箱
 }
 response {
     success: true,
@@ -109,12 +113,13 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation 
 
 request-body {
-   " {"username":"","password":""} "    //JSON String
+   "username": "",   //用户名
+   "password": ""    //用户密码
 }
 response {
     success: true,
     message: "",
-    model: ""
+    model: []
 }
 ```
 
@@ -138,17 +143,19 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/activate"
 method = "POST"
-prompt： 同用户发送激活邮件间隔 60s，重复调用接口会提示 {success: false; message: wait for timer; model: {...} }
-         且出现 $.model.timer，表示同用户下次发送邮件剩余时间
+prompt： 
+      a.同用户发送激活邮件间隔 60s
+      b.重复调用接口会提示 {success: false; message: wait for timer; model: {...} }
+        且出现 $.model.timer，表示同用户下次发送邮件剩余时间
 
 request-body {
-   " {"email":""} "         //JSON String
+     "email": ""         //必选要激活的邮箱（对应用户邮箱）
 }
 response {
     success: true,
     message: "",
     model: {
-       timer: ;   //int,用户下次可发送邮件倒计时（60s 间隔）
+       timer: ;     //int, 重复发送邮件倒计时（同用户 60s 间隔）
     }
 }
 ```
@@ -160,7 +167,7 @@ requestUrl = "http://localhost:8080/api/account/validate"
 method = "GET"
 
 request-params {
-    token: ""
+    token: ""     //激活用户密文（激活邮件中 token）
 }
 response {
     success: true,
@@ -176,7 +183,7 @@ method = "GET"
 prompt： 页面会生成图片验证.jpeg, 并 session 储存相应验证码文本
 
 response-image {
-   captcha.jpeg  //图片验证码
+   captcha.jpeg    //页面显示图片验证码
 }
 ```
 
@@ -184,9 +191,10 @@ response-image {
 ```
 requestUrl = "http://localhost:8080/api/account/check-captcha"
 method = "GET"
+prompt： 请根据 captcha 接口生成验证码图片，输入相应验证码文本
 
-request-params {
-    captcha: ""    //输入验证码文本（根据 captcha 验证码图片）
+request-param {
+    captcha: ""    //必选，验证码文本
 }
 response-image {
     success: true,
@@ -199,13 +207,15 @@ response-image {
 ```
 requestUrl = "http://localhost:8080/api/account/forget-password"
 method = "POST"
-prompt: 将会自动生成随机密码，数据库修改用户密码
-        并向用户邮箱，发送已修改为临时密码提示信息
+prompt: 
+      a.调用该接口，将会自动生成随机密码，数据库修改用户密码为临时随机密码
+      b.同时向用户发送邮件，提示密码已经修改为临时密码
+      c.重新登陆后，需提示用户修改密码
 
 request-body {
-   " {"email":""} "         //JSON String
+    "email": ""         //必选，用户邮箱
 }
-response{
+response {
     success: true,
     message: "",
     model: []
@@ -216,22 +226,28 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/account"
 method = "GET"
-prompt: username（支持 用户名 or 邮箱）
+prompt:
+    a.username（支持 用户名 or 邮箱）
+    b.username 和 email 至少输入其一（二选一即可，若同时输入，username 优先）
+    c.若用户未登录，model 不显示用户信息（仅判断存在），已登陆，显示用户信息
 
-request-params {
-      username: "",         //两个参数选1个即可（都输入的话，username 优先）
-      email: ""             //可选
+request-params{
+      username: "",         //可选，用户名
+      email: ""             //可选，用户邮箱
 }
 response {
     success: true,         //true-用户存在，false-用户不存在
     message: "",
-    model:{               //未登录不显示用户信息，已登陆，显示用户信息
-            "username": "",
-            "email": "",
-            "sex": "",
-            "birthday": "",
-            "position": "",
-            "description": "",
+    model:{    
+          "email": "",        //用户邮箱
+          "sex": "",          //用户性别
+          "birthday": "",     //用户出生年月日
+          "position": "",     //用户所在地
+          "description": "",  //用户个人描述
+          "createtime": "",   //创建时间（格式：时间戳）
+          "username": "",     //用户名
+          "avator": "",       //用户头像 http 地址
+          "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
     }
 }
 ```
@@ -240,9 +256,11 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/state"
 method = "GET"
+prompt:
+    a.username（支持 用户名 or 邮箱）
 
 request-params {
-   username: ""      //必选（支持 用户名 or 邮箱）
+   username: ""      //必选，用户名
 }
 response{
     success: true,
@@ -311,39 +329,42 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/topics"
 method = "GET"
-prompt:
-   a.必须输入 page 参数
-   b.不能同时输入 category 和 usernmae 参数（二选其一）
-
+prompt: 
+   a. 必须输入 page 参数, 指定跳转页数
+   b. limit 具备默认值（默认是 25, 可修改  resources/neubbs.properties 项目配置文件）
+   c. 可同时输入 category 和 username 作为筛选条件
+   d. 若输入了 category 参数，$.model 不会显示 category 相关信息，username 同理
 
 request-params {
+    limit: "",        //可选，每页显示数量
     page: "",         //必须，跳转到指定页数
-    limit: "",        //可选（默认值 25, 可修改 neubbs.properties）
-    category: "",     //可选，指定话题类别（分类获取, 结果集 category 字段）
-    username: ""      //可选，指定用户名（用户名获取，结果集无 user 集合字段）
+    category: "",     //可选，话题昵称，先是层 id（英文)
+    username: ""      //可选，用户名
 }
 response {
     success: true,
     message: ""
-    model {      //话题列表
+    model {  //话题列表
         -{
-             "category": "",        //话题分类
              "title:"："",          //标题
-             "lastreplytime":"",   //最后回复时间（格式：时间戳）
-             "createtime":"",      //发表时间（格式：时间戳）
-             "topicid": ,          //话题id，int
-             "replies"："",         //回复数
-             "content": "",        //回复内容
-             "read":  ,            //阅读数, int
-             "agree": ,            //点赞数，int
-             "createtime", ""，    //发表时间（格式：xxx 天前）
+             "replies"："",         //int，回复数
+             "lastreplytime": "",   //最后回复时间（格式：时间戳）
+             "createtime":"",       //发表时间（格式：时间戳）
+             "topicid": ,           //int，话题id
+             "content": "",         //回复内容
+             "read":  ,             //int，阅读数
+             "like": ,              //int，点赞数
+             - category {
+                  "id": "",         //String，话题昵称，显示层 id
+                  "name": ""        //话题名称
+              }
              - user {
-               "username": ""      //发表人用户名
-               "avator": "",       //发表人头像地址
-             }
+                  "username": ""      //发表人用户名
+                  "avator": "",       //发表人头像地址
+              }
              - lastreplyuser {
-               "username": ""      //最后回复人用户名
-               "avator": "",       //最后回复人头像地址
+                  "username": ""      //最后回复人用户名
+                  "avator": "",       //最后回复人头像地址
              }
          },
         -{
@@ -371,7 +392,7 @@ response {
         "oppose": ,          //反对数，int
         "createtime", ""     //发表时间（格式：时间戳）
         - user{
-             "username": "",      //发表回复用户名
+             "username": "",       //发表回复用户名
              "avator": "",         //用户头像地址
          }
      }
@@ -383,12 +404,13 @@ response {
 requestUrl = "http://localhost:8080/api/topics/pages"
 method = "GET"
 prompt:
-   a.不能同时输入 category 和 usernmae 参数（二选其一）
+   a. limit 具备默认值（默认是 25, 可修改  resources/neubbs.properties 项目配置文件）
+   b.支持同时输入 category 和 username 作为筛选条件
 
 request-params {
-    "limit": "",           //可选，每页显示数量（如未输入该参数，默认是 25, 可修改 neubbs.properties 相应字段）
-    "category", "",        //可选，类别显示
-    "username", ""         //可选，用户名显示
+    "limit": "",           //可选，每页显示数量（
+    "category", "",        //可选，话题昵称，先是层 id（英文)
+    "username", ""         //可选，用户名
 }
 response {
     success: true,
@@ -408,11 +430,19 @@ response {
     success: true,
     message: ""
     model {
-        "categorys" :{
-            "分类 1",
-            "分类 2"，
-            ......
-        }
+       - {
+             "id": "",    //String，话题昵称，显示层 id
+             "name": ""   //话题名称
+         },
+       - {
+             "id": "",
+             "name": ""
+         }
+       - {
+           ...
+         }
+         
+        ......
     }
 }
 ```
@@ -425,16 +455,16 @@ authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
    "{
-      "category": "",         //话题分类
-      "title": "",            //话题标题
-      "content": ""           // 1<= length <= 10000
+      "category": "",         //必选，话题昵称，显示层 id
+      "title": "",            //必选，话题标题
+      "content": ""           //必选，话题内容（1<= length <= 10000）
    }"
 }
 response {
     success: true,
     message: ""
     model:{
-       topicid: ,           //int,话题id
+       topicid: ,            //int，话题id
     }
 }
 ```
@@ -448,8 +478,8 @@ authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
    "{
-      "topicid" ,           //话题id，int
-      "content": ""         // 1<= length <= 150
+      "topicid": ,           //int，话题id
+      "content": ""          //回复内容（1<= length <= 150）
    }"
 }
 response {
@@ -465,16 +495,15 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/topic-remove"
 method = "POST"
-authentication: @LoginAuthorization，@AccountActivation,@AdminRank
+authentication: @LoginAuthorization，@AccountActivation, @AdminRank
 
 request-body {
-   "{
-      "topicid": ,           //话题id ,int
-   }"
+    "topicid": ,           //int, 话题id 
 }
 response {
     success: true,
-    message: ""
+    message: "",
+    model: []
 }
 ```
 
@@ -482,16 +511,15 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/reply-remove"
 method = "POST"
-authentication: @LoginAuthorization，@AccountActivation,@AdminRank
+authentication: @LoginAuthorization，@AccountActivation, @AdminRank
 
 request-body {
-   "{
-      "replyid": ,           //回复id, int
-   }"
+    "replyid": ,           //int, 回复id
 }
 response {
     success: true,
-    message: ""
+    message: "",
+    model: []
 }
 ```
 
@@ -502,16 +530,15 @@ method = "POST"
 authentication: @LoginAuthorization， @AccountActivation
 
 request-body {
-   "{
-      "topicid": ,           //话题id, int
-      "title": "",           //话题标题
-      "category": ""         //话题分类
-      "content": ""          //话题内容
-   }"
+      "topicid": ,           //必选，int, 话题id
+      "category": ""         //必选，新话题分类昵称，显示层 id（英文）
+      "title": "",           //必选，新话题标题
+      "content": ""          //必选，新话题内容（1<= length <= 10000）
 }
 response {
     success: true,
-    message: ""
+    message: ""，
+    model: []
 }
 ```
 
@@ -522,10 +549,8 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
-   "{
-      "replyid": ,           //回复id, int
-      "content", ""          //回复内容
-   }"
+    "replyid": ,           //必选，回复id,
+    "content", ""          //必选，新回复内容（1<= length <= 150）
 }
 response {
     success: true,
