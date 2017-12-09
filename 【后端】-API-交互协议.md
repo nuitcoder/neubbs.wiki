@@ -380,7 +380,7 @@ requestUrl = "http://localhost:8080/api/reply"
 method = "GET"
 
 request-params {
-    "replyid": "",           //回复id
+    "replyid": "",           //必选，回复id
 }
 response {
     success: true,
@@ -454,11 +454,9 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
-   "{
-      "category": "",         //必选，话题昵称，显示层 id
-      "title": "",            //必选，话题标题
-      "content": ""           //必选，话题内容（1<= length <= 10000）
-   }"
+     "category": "",         //必选，话题昵称，显示层 id
+     "title": "",            //必选，话题标题
+     "content": ""           //必选，话题内容（1<= length <= 10000）
 }
 response {
     success: true,
@@ -478,15 +476,15 @@ authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
    "{
-      "topicid": ,           //int，话题id
-      "content": ""          //回复内容（1<= length <= 150）
+      "topicid": ,           //必选，int，话题id
+      "content": ""          //必选，回复内容（1<= length <= 150）
    }"
 }
 response {
     success: true,
     message: ""
     model:{
-       replyid: ,           //回复id，int
+       replyid: ,            //回复id，int
     }
 }
 ```
@@ -498,7 +496,7 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation, @AdminRank
 
 request-body {
-    "topicid": ,           //int, 话题id 
+    "topicid": ,           //必选，int, 话题id 
 }
 response {
     success: true,
@@ -514,7 +512,7 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation, @AdminRank
 
 request-body {
-    "replyid": ,           //int, 回复id
+    "replyid": ,           //必选，int, 回复id
 }
 response {
     success: true,
