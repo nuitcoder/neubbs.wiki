@@ -26,6 +26,7 @@
   + [删除回复](#删除回复)
   + [修改话题内容](#修改话题内容)
   + [修改回复内容](#修改回复内容)
+  + [话题内容喜欢人数 +1](### 话题内容喜欢人数 +1)
 
 + [统计](#统计)
   + [访问人数](#访问人数)
@@ -547,12 +548,29 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
-    "replyid": ,           //必选，回复id,
+    "replyid": ,           //必选，int，回复id,
     "content", ""          //必选，新回复内容（1<= length <= 150）
 }
 response {
     success: true,
-    message: ""
+    message: "",
+    model: []
+}
+```
+
+### 话题内容喜欢人数 +1
+```
+requestUrl = "http://localhost:8080/api/topic/like"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+
+request-body {
+    "topicid": ,           //必选，int，话题id,
+}
+response {
+    success: true,
+    message: ""，
+    model: []
 }
 ```
 
