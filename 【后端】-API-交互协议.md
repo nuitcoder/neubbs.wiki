@@ -549,7 +549,7 @@ authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
     "replyid": ,           //必选，int，回复id,
-    "content", ""          //必选，新回复内容（1<= length <= 150）
+    "content": ""          //必选，新回复内容（1<= length <= 150）
 }
 response {
     success: true,
