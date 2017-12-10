@@ -456,7 +456,7 @@ authentication: @LoginAuthorization，@AccountActivation
 request-body {
      "category": "",         //必选，话题昵称，显示层 id
      "title": "",            //必选，话题标题（5 <= length <= 50）
-     "content": ""           //必选，话题内容（1<= length <= 100000 十万）
+     "content": ""           //必选，话题内容（10 <= length <= 100000 十万）
 }
 response {
     success: true,
@@ -531,7 +531,7 @@ request-body {
       "topicid": ,           //必选，int, 话题id
       "category": ""         //必选，新话题分类昵称，显示层 id（英文）
       "title": "",           //必选，（5 <= length <= 50）
-      "content": ""          //必选，话题内容（1<= length <= 100000 十万）
+      "content": ""          //必选，话题内容（10 <= length <= 100000 十万）
 }
 response {
     success: true,
