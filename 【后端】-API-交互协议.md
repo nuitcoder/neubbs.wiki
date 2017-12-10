@@ -26,7 +26,7 @@
   + [删除回复](#删除回复)
   + [修改话题内容](#修改话题内容)
   + [修改回复内容](#修改回复内容)
-  + [话题内容喜欢+1](#话题内容喜欢)
+  + [话题内容喜欢+1](#修改话题内容喜欢人数)
 
 + [统计](#统计)
   + [访问人数](#访问人数)
@@ -558,19 +558,22 @@ response {
 }
 ```
 
-### 话题内容喜欢
+### 修改话题内容喜欢人数
 ```
 requestUrl = "http://localhost:8080/api/topic/like"
 method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
+prompt: 调用接口，传入话题id，话题喜欢人数+1，并返回最新话题喜欢人数
 
 request-body {
-    "topicid": ,           //必选，int，话题id,
+    "topicid":  ,          //必选，int，话题id,
 }
 response {
     success: true,
     message: ""，
-    model: []
+    model: {
+        like:  ,           //int，自动+1后，当前话题喜欢人数
+    }
 }
 ```
 
