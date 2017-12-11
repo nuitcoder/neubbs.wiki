@@ -424,7 +424,7 @@ response {
 
 ### 获取所有话题分类
 ```
-requestUrl = "http://localhost:8080/api/topic/categorys"
+requestUrl = "http://localhost:8080/api/topics/categorys"
 method = "GET"
 
 response {
