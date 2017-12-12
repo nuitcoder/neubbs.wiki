@@ -259,6 +259,7 @@ requestUrl = "http://localhost:8080/api/account/state"
 method = "GET"
 prompt:
     a.username（支持 用户名 or 邮箱）
+    b.currentuserliketopic 字段表示用户是否喜欢话题（点击过喜欢按钮），未登录访客用户，默认 false
 
 request-params {
    username: ""      //必选，用户名
@@ -322,6 +323,7 @@ response {
                 ...
              }
         }
+        - currentuserliketopic:   //boolean, 判断当前用户是否喜欢话题（true-喜欢，false-不喜欢）
     }
 }
 ```
