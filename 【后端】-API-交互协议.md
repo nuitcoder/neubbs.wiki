@@ -568,11 +568,11 @@ authentication: @LoginAuthorization，@AccountActivation
 prompt: 
      a. 只接收命令 "inc" 和 "dec" ，输入其他命令会提示错误 'incorrect input parameter'
      c. 命令小写，请勿大写，且为字符串格式
-     d. 若已登录用户，已经点赞过该话题，不能重复点赞（取消操作亦是如此）
+     d. 若已登录用户，已经点赞过该话题，不能重复点赞（取消操作亦是如此，会返回错误信息）
 
 request-body {
     "topicid":  ,          //必选，int，话题id,
-    "instruction": ""      //必选，输入命令（inc-自增1，dec-自减1）
+    "command": ""         //必选，输入命令（inc-自增1，dec-自减1）
 }
 response {
     success: true,
