@@ -560,21 +560,25 @@ response {
 }
 ```
 
-### 修改话题内容喜欢人数
+### 话题内容点赞（取消）
 ```
 requestUrl = "http://localhost:8080/api/topic/like"
 method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
-prompt: 调用接口，传入话题id，话题喜欢人数+1，并返回最新话题喜欢人数
+prompt: 
+     a. 只接收命令 "inc" 和 "dec" ，输入其他命令会提示错误 'incorrect input parameter'
+     c. 命令小写，请勿大写，且为字符串格式
+     d. 若已登录用户，已经点赞过该话题，不能重复点赞（取消操作亦是如此）
 
 request-body {
     "topicid":  ,          //必选，int，话题id,
+    "instruction": ""      //必选，输入命令（inc-自增1，dec-自减1）
 }
 response {
     success: true,
     message: ""，
     model: {
-        like:  ,           //int，自动+1后，当前话题喜欢人数
+        like:  ,           //int，根据命令操作后，当前话题最新喜欢人数
     }
 }
 ```
