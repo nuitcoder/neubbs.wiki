@@ -33,6 +33,7 @@
   + [登录人数](#登录人数)
   + [用户总数](#用户总数)
   + [话题总数](#话题总数)
+  + [回复总数](#回复总数)
 
 + [文件](#文件)
   + [上传用户头像](#上传用户头像)
@@ -639,6 +640,20 @@ response{
     message: "",
     model: {
         topicTotals: //int，话题总数
+    }
+}
+```
+
+### 回复总数
+```
+requestUrl = "http://localhost:8080/api/count/reply"
+method = "GET"
+
+response{
+    success: true,
+    message: "",
+    model: {
+        replyTotals: //int，回复总数
     }
 }
 ```
