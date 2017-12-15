@@ -280,10 +280,11 @@ response{
 ```
 requestUrl = "http://localhost:8080/api/topic"
 method = "GET"
-prompt: 每次调用接口，阅读数自动 +1
+prompt: jadread 参数可选，若不输入此参数默认为 0，不增加阅读量
 
 request-params {
-    "topicid": "",            //话题id
+    "topicid": "",            //必选，话题id
+    "hadread": "",            //可选，是否增加阅读数（0-不增加，1-增加），
 }
 response {
     success: true,
