@@ -31,6 +31,7 @@
 + [统计](#统计)
   + [访问人数](#访问人数)
   + [登录人数](#登录人数)
+  + [用户总数](#用户总数)
 
 + [文件](#文件)
   + [上传用户头像](#上传用户头像)
@@ -585,7 +586,7 @@ response {
 
 ## 统计
 
-### 在线访问人数
+### 访问人数
 ```
 requestUrl = "http://localhost:8080/api/count/visit"
 method = "GET"
@@ -594,22 +595,35 @@ response{
     success: true,
     message: "",
     model: {
-        onlineVisitUser: ""
+        visitUser:  //int，在线访问人数（未登录）
     }
 }
 ```
 
-### 在线登录人数
+### 登录人数
 ```
 requestUrl = "http://localhost:8080/api/count/login"
 method = "GET"
-authentication:
 
 response{
     success: true,
     message: "",
     model: {
-        onlineLoginUser: ""
+        loginUser:   //int，在线登陆人数（已登陆）
+    }
+}
+```
+
+### 用户总数
+```
+requestUrl = "http://localhost:8080/api/count/user"
+method = "GET"
+
+response{
+    success: true,
+    message: "",
+    model: {
+        userTotals: //int，用户总数
     }
 }
 ```
