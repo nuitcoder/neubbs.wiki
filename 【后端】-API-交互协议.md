@@ -310,7 +310,7 @@ response {
            "username": ""     //最后回复人用户名
            "avator": ""       //最后回复人头像地址
         }
-        - replys{      //回复信息列表
+        - replylist{      //回复信息列表
             -{
                 "topicid": ,         //int，对应话题 id
                 "content": "",       //回复内容
@@ -327,7 +327,7 @@ response {
                 ...
              }
         }
-        - currentuserliketopic:   //boolean, 判断当前用户是否喜欢话题（true-喜欢，false-不喜欢）
+        - isliketopic:   //boolean, 判断当前用户是否喜欢话题（true-喜欢，false-不喜欢）
     }
 }
 ```
