@@ -16,6 +16,7 @@
 
 + [话题](#话题)
   + [获取话题信息](#获取话题信息)
+  + [获取热议话题列表](#获取热议话题列表)
   + [获取话题列表](#获取话题列表)
   + [获取回复信息](#获取回复信息)
   + [获取话题总页数](#获取话题总页数)
@@ -291,7 +292,7 @@ response {
     model {
         "title:"："",          //标题
         "replies": ,           //int, 回复数
-        "lastreplytime":"",    //最后回复时间（格式：时间戳）
+        "lastreplytime":"",    //最后回复时间（格式：时间戳），若无回复，则为0
         "createtime", ""，     //发表时间（格式：时间戳）
         "topicid": ,           //int, 话题id
         "content": "",         //回复内容
@@ -331,6 +332,44 @@ response {
 }
 ```
 
+### 获取热议话题列表
+```
+requestUrl = "http://localhost:8080/api/topics/hot"
+method = "GET"
+prompt: 
+   a. 当天评论数最多的 10 条话题信息（优先当天分组，其次话题回复数分组）
+   b. 若当天不足 10 条，则以一天的热议话题补充，以此类推
+
+response {
+    success: true,
+    message: ""
+    model {  //话题列表
+        -{
+             "title:"："",          //标题
+             "replies"："",         //int，回复数
+             "lastreplytime": "",   //最后回复时间（格式：时间戳），若无回复，则为0
+             "createtime":"",       //发表时间（格式：时间戳）
+             "topicid": ,           //int，话题id
+             - category {
+                  "id": "",         //String，话题昵称，显示层 id
+                  "name": ""        //话题名称
+              }
+             - user {
+                  "username": ""      //发表人用户名
+                  "avator": "",       //发表人头像地址
+              }
+             - lastreplyuser {
+                  "username": ""      //最后回复人用户名
+                  "avator": "",       //最后回复人头像地址
+             }
+         },
+        -{
+         ...
+         }
+     }
+}
+```
+
 ### 获取话题列表
 ```
 requestUrl = "http://localhost:8080/api/topics"
@@ -354,7 +393,7 @@ response {
         -{
              "title:"："",          //标题
              "replies"："",         //int，回复数
-             "lastreplytime": "",   //最后回复时间（格式：时间戳）
+             "lastreplytime": "",   //最后回复时间（格式：时间戳），若无回复，则为0
              "createtime":"",       //发表时间（格式：时间戳）
              "topicid": ,           //int，话题id
              "content": "",         //回复内容
