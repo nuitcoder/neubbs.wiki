@@ -4,6 +4,7 @@
   + [登录](#登录)
   + [注销](#注销)
   + [注册](#注册)
+  + [修改用户基本信息](#修改用户基本信息)
   + [修改密码](#修改密码)
   + [修改邮箱](#修改邮箱)
   + [账户激活](#账户激活)
@@ -107,6 +108,42 @@ response {
             "state": ,           //int，激活状态
             "createtime": ""     //注册时间
     }
+}
+```
+
+
+### 修改用户基本信息
+```
+requestUrl = "http://localhost:8080/api/account/update-profile"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation 
+prompt: 
+     a. 默认修改已登录用户用户
+     b. 4 个参数不能为 null
+     c. sex 是数字类型，必定输入 （0-女，1-男）
+     d. birthday, position, description 支持输入 ""
+     e. model 返回的是已经更新的用户数据
+
+request-body {
+   "sex":  ,          //必选，int，用户性别(0-女，1-男)（length == 1）
+   "birthday": "",    //必选，String，用户出生年月日（0 <= length <= 20）
+   "position": "",    //必选，String，用户所在地 （0 <= length <= 255）
+   "description": ""  //必选，String，个人描述 （0 <= length <= 255）
+}
+response {
+    success: true,
+    message: "",
+    model: {
+          "email": "",        //用户邮箱
+          "sex": "",          //用户性别
+          "birthday": "",     //用户出生年月日
+          "position": "",     //用户所在地
+          "description": "",  //用户个人描述
+          "createtime": "",   //创建时间（格式：时间戳）
+          "username": "",     //用户名
+          "avator": "",       //用户头像 http 地址
+          "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
+     }
 }
 ```
 
