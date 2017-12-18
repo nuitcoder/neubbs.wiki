@@ -29,11 +29,10 @@
   + [话题内容点赞-取消](#话题内容点赞-取消)
 
 + [统计](#统计)
+  + [论坛基数信息](#论坛基数信息)
   + [访问人数](#访问人数)
   + [登录人数](#登录人数)
-  + [用户总数](#用户总数)
-  + [话题总数](#话题总数)
-  + [回复总数](#回复总数)
+
 
 + [文件](#文件)
   + [上传用户头像](#上传用户头像)
@@ -589,6 +588,23 @@ response {
 
 ## 统计
 
+
+### 论坛基数信息
+```
+requestUrl = "http://localhost:8080/api/count"
+method = "GET"
+
+response{
+    success: true,
+    message: "",
+    model: {
+        user:  ,     //int，用户总数
+        topic: ,     //int，话题总数
+        reply: ,     //int，回复总数
+    }
+}
+```
+
 ### 访问人数
 ```
 requestUrl = "http://localhost:8080/api/count/visit"
@@ -613,48 +629,6 @@ response{
     message: "",
     model: {
         loginUser:   //int，在线登陆人数（已登陆）
-    }
-}
-```
-
-### 用户总数
-```
-requestUrl = "http://localhost:8080/api/count/user"
-method = "GET"
-
-response{
-    success: true,
-    message: "",
-    model: {
-        userTotals: //int，用户总数
-    }
-}
-```
-
-### 话题总数
-```
-requestUrl = "http://localhost:8080/api/count/topic"
-method = "GET"
-
-response{
-    success: true,
-    message: "",
-    model: {
-        topicTotals: //int，话题总数
-    }
-}
-```
-
-### 回复总数
-```
-requestUrl = "http://localhost:8080/api/count/reply"
-method = "GET"
-
-response{
-    success: true,
-    message: "",
-    model: {
-        replyTotals: //int，回复总数
     }
 }
 ```
