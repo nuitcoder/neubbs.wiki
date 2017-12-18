@@ -338,7 +338,7 @@ requestUrl = "http://localhost:8080/api/topics/hot"
 method = "GET"
 prompt: 
    a. 当天评论数最多的 10 条话题信息（优先当天分组，其次话题回复数分组）
-   b. 若当天不足 10 条，则以一天的热议话题补充，以此类推
+   b. 若当天不足 10 条，则以前一天的热议话题补充，以此类推
 
 response {
     success: true,
