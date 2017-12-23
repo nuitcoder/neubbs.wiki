@@ -270,7 +270,6 @@ method = "GET"
 prompt:
     a.username（支持 用户名 or 邮箱）
     b.username 和 email 至少输入其一（二选一即可，若同时输入，username 优先）
-    c.若用户未登录，model 不显示用户信息（仅判断存在），已登陆，显示用户信息
 
 request-params{
       username: "",         //可选，用户名
