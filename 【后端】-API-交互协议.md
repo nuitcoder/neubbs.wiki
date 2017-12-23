@@ -100,7 +100,7 @@ response {
     model:{
             "username": "",      //用户名
             "email": "",         //邮箱
-            "sex": "",           //性别
+            "sex":  ,            //int, 性别（-1 无填写，0-女，1-男）
             "birthday": "",      //出生年月日
             "position": "",      //所在地
             "description": "",   //描述
@@ -135,7 +135,7 @@ response {
     message: "",
     model: {
           "email": "",        //用户邮箱
-          "sex": "",          //用户性别
+          "sex":  ,            //int, 性别（-1 无填写，0-女，1-男）
           "birthday": "",     //用户出生年月日
           "position": "",     //用户所在地
           "description": "",  //用户个人描述
@@ -281,7 +281,7 @@ response {
     message: "",
     model:{    
           "email": "",        //用户邮箱
-          "sex": "",          //用户性别
+          "sex":  ,            //int, 性别（-1 无填写，0-女，1-男）
           "birthday": "",     //用户出生年月日
           "position": "",     //用户所在地
           "description": "",  //用户个人描述
