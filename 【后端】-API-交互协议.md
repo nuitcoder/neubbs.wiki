@@ -661,6 +661,49 @@ response {
 }
 ```
 
+### 收藏话题
+```
+requestUrl = "http://localhost:8080/api/topic/collect"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+prompt:
+     a.自动注入当前用户信息
+     b.自动处理用户收藏话题状态，取反（已收藏 -> 未收藏， 未收藏 -> 已收藏）
+
+request-body {
+    "topicid":  ,          //必选，int，话题id,
+}
+response {
+    success: true,
+    message: ""，
+    model: {
+        userCollectTopicList:[]    //当前用户已收藏话题 id 列表
+    }
+}
+```
+
+### 关注话题
+```
+requestUrl = "http://localhost:8080/api/topic/attention"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+prompt: 
+     a.自动注入当前用户信息
+     b.自动处理用户关注话题状态，取反（已关注 -> 未关注， 未关注 -> 已关注）
+
+request-body {
+    "topicid":  ,          //必选，int，话题id,
+}
+response {
+    success: true,
+    message: ""，
+    model: {
+        userAttentionTopicList:[]    //当前用户已收藏话题 id 列表
+    }
+}
+```
+
+
 ## 统计
 
 
