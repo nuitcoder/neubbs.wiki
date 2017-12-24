@@ -29,7 +29,9 @@
   + [修改话题内容](#修改话题内容)
   + [修改回复内容](#修改回复内容)
   + [话题内容点赞-取消](#话题内容点赞-取消)
+  + [喜欢话题](#喜欢话题)
   + [收藏话题](#收藏话题)
+  + [关注话题](#关注话题)
 
 + [统计](#统计)
   + [数据库统计](#数据库统计)
@@ -662,6 +664,29 @@ response {
 }
 ```
 
+### 喜欢话题
+```
+requestUrl = "http://localhost:8080/api/topic/newlike"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+prompt: 
+     a.自动注入当前用户信息
+     b.自动处理用户喜欢话题状态，取反（已喜欢 -> 未喜欢， 未喜欢 -> 已喜欢）
+     c.旧版点赞接口未取消，暂时未合并（功能一致，新版无须输入 command）
+
+request-body {
+    "topicid":  ,          //必选，int，话题id,
+}
+response {
+    success: true,
+    message: ""，
+    model: {
+        userLikeTopicId:[]    //当前用户已收藏话题 id 列表
+        like:                  //int，当前话题最新喜欢人数
+    }
+}
+```
+
 ### 收藏话题
 ```
 requestUrl = "http://localhost:8080/api/topic/collect"
@@ -678,12 +703,12 @@ response {
     success: true,
     message: ""，
     model: {
-        userCollectTopicList:[]    //当前用户已收藏话题 id 列表
+        userCollectTopicId:[]    //当前用户已收藏话题 id 列表
     }
 }
 ```
 
-### 关注话题（未完成）
+### 关注话题
 ```
 requestUrl = "http://localhost:8080/api/topic/attention"
 method = "POST"
@@ -699,7 +724,7 @@ response {
     success: true,
     message: ""，
     model: {
-        userAttentionTopicList:[]    //当前用户已收藏话题 id 列表
+        userAttentionTopicId:[]    //当前用户已关注话题 id 列表
     }
 }
 ```
