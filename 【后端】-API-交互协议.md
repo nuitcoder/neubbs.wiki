@@ -32,9 +32,9 @@
   + [收藏话题](#收藏话题)
 
 + [统计](#统计)
-  + [论坛基数信息](#论坛基数信息)
-  + [访问人数](#访问人数)
-  + [登录人数](#登录人数)
+  + [数据库统计](#数据库统计)
+  + [客户端在线统计](#客户端在线统计)
+
 
 
 + [文件](#文件)
@@ -683,7 +683,7 @@ response {
 }
 ```
 
-### 关注话题
+### 关注话题（未完成）
 ```
 requestUrl = "http://localhost:8080/api/topic/attention"
 method = "POST"
@@ -705,10 +705,7 @@ response {
 ```
 
 
-## 统计
-
-
-### 论坛基数信息
+### 数据库统计
 ```
 requestUrl = "http://localhost:8080/api/count"
 method = "GET"
@@ -724,30 +721,20 @@ response{
 }
 ```
 
-### 访问人数
+### 客户端在线统计
 ```
-requestUrl = "http://localhost:8080/api/count/visit"
+requestUrl = "http://localhost:8080/api/count/online"
 method = "GET"
+prompt: 
+     a.实时监控
+     b.访客用户和论坛登陆用户，不重复
 
 response{
     success: true,
     message: "",
     model: {
         visitUser:  //int，在线访问人数（未登录）
-    }
-}
-```
-
-### 登录人数
-```
-requestUrl = "http://localhost:8080/api/count/login"
-method = "GET"
-
-response{
-    success: true,
-    message: "",
-    model: {
-        loginUser:   //int，在线登陆人数（已登陆）
+        loginUser:  //int, 在线登陆人数（已登陆）
     }
 }
 ```
