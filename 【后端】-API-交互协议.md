@@ -316,7 +316,7 @@ response{
 }
 ```
 
-### 关注所有主动关注人信息
+### 获取所有主动关注人信息
 ```
 requestUrl = "http://localhost:8080/api/account/following"
 method = "GET"
@@ -346,7 +346,7 @@ response {
 }
 ```
 
-### 关注所有粉丝信息
+### 获取所有粉丝信息
 ```
 requestUrl = "http://localhost:8080/api/account/followed"
 method = "GET"
