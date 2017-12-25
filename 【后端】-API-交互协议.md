@@ -39,6 +39,7 @@
 + [统计](#统计)
   + [论坛基数统计](#论坛基数统计)
   + [客户端在线统计](#客户端在线统计)
+  + [用户统计])(#用户统计)
 
 
 
@@ -859,6 +860,28 @@ response{
     }
 }
 ```
+
+### 用户统计
+```
+requestUrl = "http://localhost:8080/api/count/user"
+method = "GET"
+
+request-param {
+    userid:  ,      //int, 必选，用户 id
+}
+response {
+    success: true,
+    message: "",
+    model: {
+          "following":  ,     //int, 用户主动关注人数
+          "followed": ,       //int, 用户粉丝数
+          "like":  ,          //int, 用户喜欢话题数
+          "collect":  ,       //int，用户收藏话题数
+          "attention":        //int，用户关注话题数
+    }
+}
+```
+
 
 ## 文件
 
