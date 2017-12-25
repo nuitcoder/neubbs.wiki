@@ -14,6 +14,8 @@
   + [忘记密码](#忘记密码)
   + [获取用户信息](#获取用户信息)
   + [获取用户激活状态](#获取用户激活状态)
+  + [获取所有主动关注人信息](#获取所有主动关注人信息)
+  + [获取所有粉丝信息](#获取所有粉丝信息)
   + [关注用户](#关注用户)
 
 + [话题](#话题)
@@ -288,10 +290,10 @@ response {
           "birthday": "",     //用户出生年月日
           "position": "",     //用户所在地
           "description": "",  //用户个人描述
-          "createtime": "",   //创建时间（格式：时间戳）
-          "username": "",     //用户名
           "avator": "",       //用户头像 http 地址
           "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
+          "createtime": "",   //创建时间（格式：时间戳）
+          "username": "",     //用户名
     }
 }
 ```
@@ -311,6 +313,66 @@ response{
     success: true,
     message: ""，
     model: []
+}
+```
+
+### 关注所有主动关注人信息
+```
+requestUrl = "http://localhost:8080/api/account/following"
+method = "GET"
+
+request-params {
+    userid:  ,          //必选，int，用户 id,
+}
+response {
+    success: true,
+    message: ""，
+    model: {
+         - {
+              "email": "",        //用户邮箱
+              "sex":  ,           //int, 性别（-1 无填写，0-女，1-男）
+              "birthday": "",     //用户出生年月日
+              "position": "",     //用户所在地
+              "description": "",  //用户个人描述
+              "avator": "",       //用户头像 http 地址
+              "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
+              "createtime": "",   //创建时间（格式：时间戳）
+              "username": "",     //用户名
+           },
+           {
+              ......
+           }
+    }
+}
+```
+
+### 关注所有粉丝信息
+```
+requestUrl = "http://localhost:8080/api/account/followed"
+method = "GET"
+
+request-params {
+    userid:  ,          //必选，int，用户 id,
+}
+response {
+    success: true,
+    message: ""，
+    model: {
+         - {
+              "email": "",        //用户邮箱
+              "sex":  ,           //int, 性别（-1 无填写，0-女，1-男）
+              "birthday": "",     //用户出生年月日
+              "position": "",     //用户所在地
+              "description": "",  //用户个人描述
+              "avator": "",       //用户头像 http 地址
+              "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
+              "createtime": "",   //创建时间（格式：时间戳）
+              "username": "",     //用户名
+           },
+           {
+              ......
+           }
+    }
 }
 ```
 
