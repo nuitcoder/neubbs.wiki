@@ -145,10 +145,11 @@ response {
           "birthday": "",     //用户出生年月日
           "position": "",     //用户所在地
           "description": "",  //用户个人描述
-          "createtime": "",   //创建时间（格式：时间戳）
-          "username": "",     //用户名
           "avator": "",       //用户头像 http 地址
           "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
+          "createtime": "",   //创建时间（格式：时间戳）
+          "username": "",     //用户名
+          "userid"： ,         //int, 用户 id
      }
 }
 ```
@@ -294,6 +295,12 @@ response {
           "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
           "createtime": "",   //创建时间（格式：时间戳）
           "username": "",     //用户名
+          "userid": ,         //int, 用户 id
+          "following":  ,     //int, 用户主动关注人数
+          "followed": ,       //int, 用户粉丝数
+          "like":  ,          //int, 用户喜欢话题数
+          "collect":  ,       //int，用户收藏话题数
+          "attention":        //int，用户关注话题数
     }
 }
 ```
@@ -338,6 +345,7 @@ response {
               "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
               "createtime": "",   //创建时间（格式：时间戳）
               "username": "",     //用户名
+              "userid": ,         //int, 用户 id
            },
            {
               ......
@@ -368,6 +376,7 @@ response {
               "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
               "createtime": "",   //创建时间（格式：时间戳）
               "username": "",     //用户名
+              "userid": ,         //int, 用户 id
            },
            {
               ......
