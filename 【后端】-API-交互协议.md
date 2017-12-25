@@ -14,6 +14,7 @@
   + [忘记密码](#忘记密码)
   + [获取用户信息](#获取用户信息)
   + [获取用户激活状态](#获取用户激活状态)
+  + [关注用户](#关注用户)
 
 + [话题](#话题)
   + [获取话题信息](#获取话题信息)
@@ -312,6 +313,30 @@ response{
     model: []
 }
 ```
+
+
+### 关注用户
+```
+requestUrl = "http://localhost:8080/api/account/following"
+method = "POST"
+authentication: @LoginAuthorization，@AccountActivation
+prompt:
+     a.自动注入当前用户信息
+     b.自动处理用户收藏话题状态，取反（已关注 -> 未关注， 未关注 -> 已关注）
+
+request-body {
+    "userid":  ,          //必选，int，用户 id,
+}
+response {
+    success: true,
+    message: ""，
+    model: {
+        followingUserId:[]    //当前用户主动关注用户 id 列表
+    }
+}
+```
+
+
 
 ## 话题
 
