@@ -301,7 +301,8 @@ response {
           "followed": ,       //int, 用户粉丝数
           "like":  ,          //int, 用户喜欢话题数
           "collect":  ,       //int，用户收藏话题数
-          "attention":        //int，用户关注话题数
+          "attention":  ,     //int，用户关注话题数
+          "topic": ,          //int，用户发布话题数     
     }
 }
 ```
@@ -878,6 +879,7 @@ response {
           "like":  ,          //int, 用户喜欢话题数
           "collect":  ,       //int，用户收藏话题数
           "attention":        //int，用户关注话题数
+          "topic": ,          //int，用户发布话题数   
     }
 }
 ```
