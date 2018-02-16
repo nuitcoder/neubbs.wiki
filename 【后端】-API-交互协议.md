@@ -61,7 +61,10 @@
 requestUrl = "http://localhost:8080/api/account/login"
 method = "POST"
 authentication:
-prompt: username（支持用户名 or 邮箱[必须符合格式] 登录）
+prompt: 
+     a. username（支持用户名 or 邮箱[必须符合格式] 登录）
+     b. 自动登陆（可在 neubbs.properties 文件配置，默认 365 天）
+     c. 客户端需支持 Cookie，以便储存 Authentication Token
 
 request-body {
    "username": "",    //必选，用户名
@@ -71,8 +74,8 @@ response{
     success: true,
     message: ""
     model:{
-         "state" ,               //boolean，账户激活状态（true-已激活，false-未激活）  
-         "authentication": ""    //前后端认证信息（Cookie 内）
+         "authentication": ""    //用户认证加密信息（前后端校验）
+         "state": ,               /boolean，账户激活状态（true-已激活，false-未激活）  
     }
 }
 ```
@@ -147,7 +150,7 @@ response {
           "position": "",     //用户所在地
           "description": "",  //用户个人描述
           "avator": "",       //用户头像 http 地址
-          "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
+          "state":            //boolean，用户激活状态（true-已激活，false-未激活）
           "createtime": "",   //创建时间（格式：时间戳）
           "username": "",     //用户名
           "userid"： ,         //int, 用户 id
@@ -279,7 +282,7 @@ prompt:
     a.username（支持 用户名 or 邮箱）
     b.username 和 email 至少输入其一（二选一即可，若同时输入，username 优先）
 
-request-params{
+request-params {
       username: "",         //可选，用户名
       email: ""             //可选，用户邮箱
 }
@@ -287,13 +290,13 @@ response {
     success: true,         //true-用户存在，false-用户不存在
     message: "",
     model:{    
-          "email": "",        //用户邮箱
-          "sex":  ,            //int, 性别（-1 无填写，0-女，1-男）
-          "birthday": "",     //用户出生年月日
-          "position": "",     //用户所在地
-          "description": "",  //用户个人描述
-          "avator": "",       //用户头像 http 地址
-          "state": ""         //boolean，用户激活状态（true-已激活，false-未激活）
+          "email": "",        //邮箱
+          "sex":  ,           //int, 性别（-1 无填写，0-女，1-男）
+          "birthday": "",     //出生年月日
+          "position": "",     //所在地
+          "description": "",  //个人描述
+          "avator": "",       //用户头像网络地址
+          "state": ""         //int，用户激活状态（1-已激活，2-未激活）
           "createtime": "",   //创建时间（格式：时间戳）
           "username": "",     //用户名
           "userid": ,         //int, 用户 id
@@ -314,13 +317,12 @@ requestUrl = "http://localhost:8080/api/account/state"
 method = "GET"
 prompt:
     a.username（支持 用户名 or 邮箱）
-    b.currentuserliketopic 字段表示用户是否喜欢话题（点击过喜欢按钮），未登录访客用户，默认 false
 
 request-params {
    username: ""      //必选，用户名
 }
 response{
-    success: true,
+    success: true,   //true-用户已激活，false-用户未激活
     message: ""，
     model: []
 }
