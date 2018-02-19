@@ -90,7 +90,7 @@ prompt：用户需登录，才能注销
 response {
     success: true,
     message: "",
-    model: []
+    model: {}
 }
 ```
 
@@ -129,10 +129,9 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation 
 prompt: 
      a. 默认修改已登录用户用户
-     b. 4 个参数不能为 null
-     c. sex 是数字类型，必定输入 （0-女，1-男）
-     d. birthday, position, description 支持输入 ""
-     e. model 返回的是已经更新的用户数据
+     b. sex 是数字类型，必定输入 （0-女，1-男）
+     c. birthday, position, description 支持输入 "" 和 null
+     d. model 返回的是最新的用户数据
 
 request-body {
    "sex":  ,          //必选，int，用户性别(0-女，1-男)（length == 1）
@@ -152,8 +151,8 @@ response {
           "avator": "",       //用户头像 http 地址
           "state":            //boolean，用户激活状态（true-已激活，false-未激活）
           "createtime": "",   //创建时间（格式：时间戳）
-          "username": "",     //用户名
-          "userid"： ,         //int, 用户 id
+          “userid"： ,         //int, 用户 id
+          "username": ""     //用户名
      }
 }
 ```
