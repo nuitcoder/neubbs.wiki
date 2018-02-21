@@ -170,7 +170,7 @@ request-body {
 response {
     success: true,
     message: "",
-    model: []
+    model: {}
 }
 ```
 
@@ -186,7 +186,7 @@ request-body {
 response {
     success: true,
     message: "",
-    model: []
+    model: {}
 }
 ```
 
@@ -223,7 +223,7 @@ request-params {
 response {
     success: true,
     message: "",
-    model: []
+    model: {}
 }
 ```
 
@@ -250,7 +250,7 @@ request-param {
 response-image {
     success: true,
     message: ""，
-    model: []
+    model: {}
 }
 ```
 
@@ -269,7 +269,7 @@ request-body {
 response {
     success: true,
     message: "",
-    model: []
+    model: {}
 }
 ```
 
@@ -323,7 +323,7 @@ request-params {
 response{
     success: true,   //true-用户已激活，false-用户未激活
     message: ""，
-    model: []
+    model: {}
 }
 ```
 
@@ -685,7 +685,7 @@ request-body {
 response {
     success: true,
     message: "",
-    model: []
+    model: {}
 }
 ```
 
@@ -720,7 +720,7 @@ request-body {
 response {
     success: true,
     message: ""，
-    model: []
+    model: {}
 }
 ```
 
@@ -737,7 +737,7 @@ request-body {
 response {
     success: true,
     message: "",
-    model: []
+    model: {}
 }
 ```
 
