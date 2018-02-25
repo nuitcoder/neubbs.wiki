@@ -10,7 +10,7 @@
   + [账户激活](#账户激活)
   + [激活账户](#激活账户)
   + [图片验证码](#图片验证码)
-  + [检查验证码](#检查验证码)
+  + [校验验证码](#校验验证码)
   + [忘记密码](#忘记密码)
   + [获取用户信息](#获取用户信息)
   + [获取用户激活状态](#获取用户激活状态)
@@ -231,18 +231,18 @@ response {
 ```
 requestUrl = "http://localhost:8080/api/account/captcha"
 method = "GET"
-prompt： 页面会生成图片验证.jpeg, 并 session 储存相应验证码文本
+prompt： 页面生成图片验证码（.jpeg）, 并将验证码文本暂存到 Session
 
 response-image {
-   captcha.jpeg    //页面显示图片验证码
+   captcha.jpeg    //页面仅展示图片验证码
 }
 ```
 
-### 检查验证码
+### 校验验证码
 ```
-requestUrl = "http://localhost:8080/api/account/check-captcha"
+requestUrl = "http://localhost:8080/api/account/validate-captcha"
 method = "GET"
-prompt： 请根据 captcha 接口生成验证码图片，输入相应验证码文本
+prompt： 请根据 /api/account/captcha 接口生成验证码图片，根据图片输入相应验证码
 
 request-param {
     captcha: ""    //必选，验证码文本
