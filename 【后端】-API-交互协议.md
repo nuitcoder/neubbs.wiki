@@ -259,9 +259,9 @@ response-image {
 requestUrl = "http://localhost:8080/api/account/forget-password"
 method = "POST"
 prompt: 
-      a.调用该接口，将会自动生成随机密码，数据库修改用户密码为临时随机密码
-      b.同时向用户发送邮件，提示密码已经修改为临时密码
-      c.重新登陆后，需提示用户修改密码
+      a. 调用该接口，自动修改用户密码为 5 位临时随机密码
+      b. 同时向用户发送邮件，提示密码已经修改为临时密码(邮件包含临时密码)
+      c. 重新登陆后，前端页面需提示用户主动修改密码
 
 request-body {
     "email": ""         //必选，用户邮箱
