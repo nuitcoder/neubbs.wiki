@@ -396,8 +396,8 @@ requestUrl = "http://localhost:8080/api/account/following"
 method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 prompt:
-     a.自动注入当前用户信息
-     b.自动处理用户收藏话题状态，取反（已关注 -> 未关注， 未关注 -> 已关注）
+     a. 自动注入当前已登陆用户信息
+     b. 自动取反（已关注 -> 未关注， 未关注 -> 已关注）
 
 request-body {
     "userid":  ,          //必选，int，用户 id,
