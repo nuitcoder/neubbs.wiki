@@ -431,15 +431,15 @@ response {
     model {
         "title:"："",          //标题
         "replies": ,           //int, 回复数
-        "lastreplytime":"",    //最后回复时间（格式：时间戳），若无回复，则为0
-        "createtime", ""，     //发表时间（格式：时间戳）
+        "lastreplytime": "",   //最后回复时间（格式：时间戳），若无回复，默认为发表时间
+        "createtime": ""，     //发表时间（格式：时间戳）
         "topicid": ,           //int, 话题id
         "content": "",         //回复内容
         "read":  ,             //int, 阅读数
         "like": ,              //int, 喜欢人数
         - category {
-            "id": "",          //String, 话题昵称
-            "name": ""         //话题名称
+            "id": "",          //话题昵称（英文）
+            "name": ""         //话题名称（中文）
          }
         - user {
             "username": ""     //发表人用户名
