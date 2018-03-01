@@ -442,12 +442,12 @@ response {
             "name": ""         //话题名称（中文）
          }
         - user {
-            "username": ""     //发表人用户名
             "avator": ""       //发表人头像地址
+            "username": ""     //发表人用户名
         }
         - lastreplyuser {
-           "username": ""     //最后回复人用户名
            "avator": ""       //最后回复人头像地址
+           "username": ""     //最后回复人用户名
         }
         - replylist{      //回复信息列表
             -{
@@ -458,8 +458,8 @@ response {
                 "createtime": ""     //发表时间（格式：时间戳）
                 "replyid": ,         //int，该回复 id
                 - user {
+                    "avator": ""，     //发表回复用户头像地址
                     "username": ""   //发表回复用户名
-                    "avator": ""     //发表回复用户头像地址
                 }
              },
             -{
@@ -494,12 +494,12 @@ response {
                   "name": ""        //话题名称
               }
              - user {
-                  "username": ""      //发表人用户名
                   "avator": "",       //发表人头像地址
+                  "username": ""      //发表人用户名
               }
              - lastreplyuser {
-                  "username": ""      //最后回复人用户名
                   "avator": "",       //最后回复人头像地址
+                  "username": ""      //最后回复人用户名
              }
          },
         -{
@@ -539,16 +539,16 @@ response {
              "read":  ,             //int，阅读数
              "like": ,              //int，点赞数
              - category {
-                  "id": "",         //String，话题昵称，显示层 id
+                  "id": "",         //String，话题昵称，显示层 id(英文)
                   "name": ""        //话题名称
               }
              - user {
-                  "username": ""      //发表人用户名
                   "avator": "",       //发表人头像地址
+                  "username": ""      //发表人用户名
               }
              - lastreplyuser {
-                  "username": ""      //最后回复人用户名
                   "avator": "",       //最后回复人头像地址
+                  "username": ""      //最后回复人用户名
              }
          },
         -{
@@ -564,7 +564,7 @@ requestUrl = "http://localhost:8080/api/reply"
 method = "GET"
 
 request-params {
-    "replyid": "",           //必选，回复id
+    "replyid": "",           //必选，回复 id
 }
 response {
     success: true,
@@ -575,9 +575,10 @@ response {
         "agree":  ,          //点赞数,int
         "oppose": ,          //反对数，int
         "createtime", ""     //发表时间（格式：时间戳）
+        "replyid": ,         //int, 当前回复 id
         - user{
-             "username": "",       //发表回复用户名
              "avator": "",         //用户头像地址
+             "username": "",       //发表回复用户名
          }
      }
 }
