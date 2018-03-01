@@ -558,7 +558,7 @@ response {
 }
 ```
 
-### 获取回复内容
+### 获取回复信息
 ```
 requestUrl = "http://localhost:8080/api/reply"
 method = "GET"
