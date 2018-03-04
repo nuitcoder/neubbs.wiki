@@ -593,7 +593,7 @@ prompt:
    b.支持同时输入 category 和 username 作为筛选条件
 
 request-params {
-    "limit": "",           //可选，每页显示数量（
+    "limit": "",           //可选，每页显示数量
     "category", "",        //可选，话题昵称，先是层 id（英文)
     "username", ""         //可选，用户名
 }
@@ -601,7 +601,7 @@ response {
     success: true,
     message: ""
     model {
-       "totalpages": ""  //话题总页数
+       "totalpages":     //int，话题总页数
     }
 }
 ```
