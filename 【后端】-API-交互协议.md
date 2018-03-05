@@ -639,7 +639,7 @@ method = "POST"
 authentication: @LoginAuthorization，@AccountActivation
 
 request-body {
-     "category": "",         //必选，话题昵称，显示层 id
+     "category": "",         //必选，话题昵称，显示层 id（英文）
      "title": "",            //必选，话题标题（1 <= length <= 50）
      "content": ""           //必选，话题内容（1 <= length <= 100000 十万）
 }
@@ -647,7 +647,7 @@ response {
     success: true,
     message: ""
     model:{
-       topicid: ,            //int，话题id
+       topicid: ,            //int，新发布的话题 id
     }
 }
 ```
