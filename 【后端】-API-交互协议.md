@@ -669,7 +669,7 @@ response {
     success: true,
     message: ""
     model:{
-       replyid: ,            //回复id，int
+       replyid: ,            //int，回复 id
     }
 }
 ```
