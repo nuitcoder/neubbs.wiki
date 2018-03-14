@@ -754,7 +754,7 @@ prompt:
 
 request-body {
     "topicid":  ,          //必选，int，话题 id,
-    "command": ""          //必选，输入命令（inc - 自增1，dec-自减1）
+    "command": ""          //必选，输入命令（inc - 自增1，dec - 自减1）
 }
 response {
     success: true,
@@ -776,17 +776,18 @@ prompt:
      c.旧版点赞接口未取消，暂时未合并（功能一致，新版无须输入 command）
 
 request-body {
-    "topicid":  ,          //必选，int，话题id,
+    "topicid":  ,          //必选，int，话题 id,
 }
 response {
     success: true,
     message: ""，
     model: {
-        userLikeTopicId:[]    //当前用户已收藏话题 id 列表
+        userLikeTopicId:[]     //当前用户已点赞话题 id 列表
         like:                  //int，当前话题最新喜欢人数
     }
 }
 ```
+
 
 ### 收藏话题
 ```
