@@ -31,8 +31,8 @@
   + [删除回复](#删除回复)
   + [修改话题内容](#修改话题内容)
   + [修改回复内容](#修改回复内容)
-  + [话题内容点赞-取消](#话题内容点赞-取消)
-  + [喜欢话题](#喜欢话题)
+  + [点赞话题-旧](#点赞话题-旧)
+  + [点赞话题-新](#点赞话题-新)
   + [收藏话题](#收藏话题)
   + [关注话题](#关注话题)
 
@@ -742,7 +742,7 @@ response {
 }
 ```
 
-### 话题内容点赞-取消
+### 点赞话题-旧
 ```
 requestUrl = "http://localhost:8080/api/topic/like"
 method = "POST"
@@ -753,8 +753,8 @@ prompt:
      d. 若已登录用户，已经点赞过该话题，不能重复点赞（取消操作亦是如此，会返回错误信息）
 
 request-body {
-    "topicid":  ,          //必选，int，话题id,
-    "command": ""         //必选，输入命令（inc-自增1，dec-自减1）
+    "topicid":  ,          //必选，int，话题 id,
+    "command": ""          //必选，输入命令（inc - 自增1，dec-自减1）
 }
 response {
     success: true,
@@ -765,7 +765,7 @@ response {
 }
 ```
 
-### 喜欢话题
+### 点赞话题-新
 ```
 requestUrl = "http://localhost:8080/api/topic/newlike"
 method = "POST"
